@@ -1,0 +1,128 @@
+{
+
+
+  "MENU": {
+    "MENUHOME": "Akèy",
+    "MENUADMINISTRATION": "Administrasyon",
+    "MENUDEVOIR": "Devwa",
+    "MENUECONOMAT": "Ekonoma",
+    "MENUELEVE": "Elèv",
+    "MENUPARAMETRE": "Modalite pèman",
+    "MENUPROFESSEUR": "Pwofesè",
+    "MENUUTILISATEUR": "Itilizatè"
+  },
+
+
+
+  "MENUITEM": {
+    "ANNEEACADEMIQUE": "Ane Akademik",
+    "CLASSE": "Klas",
+    "HORAIRE": "Orè",
+    "MATIERE" : "Matyè",
+    "PROMOTION": "Promosyon",
+    "SECTION": "Seksyon",
+
+    "DEVOIR": "Devwa",
+
+    "PAIEMENTELEVE": "Pèman Elèv",
+
+    "INSCRIPTION": "Enskripsyon",
+    "NOTE": "Nòt",
+    "RESULTATS": "Bilten",
+
+    "PARAMETREPAIEMENT": "Modalite Pèman",
+
+    "INFORMATIONPROFESSEUR": "Enfòmasyon Pwofesè",
+
+    "MENUUTILISATEUR": "Itilizatè",
+    "POSTE": "Pòs",
+
+    "COURS": "Kou"
+
+
+  },
+
+
+
+  "NAVBAR": {
+    "CONNECTEDUSER": "Itilizatè Konekte",
+    "SIGNOUT": "Dekoneksyon"
+  },
+
+
+
+  "BUTTONNOUVEAU": {
+    "TITLE" : "Nouvo"
+  },
+
+
+
+  "BUTTONREFRESH": {
+    "TITLE" : "Rafrechi"
+  },
+
+
+
+  "TABLEHEADTITLE": {
+    "MATIERETABLECODE": "Kòd ",
+    "MATIERETABLENOM": "Non",
+    "MATIERETABLEMAXIMUM": "Maksimòm",
+    "MATIERETABLECLASSE": "Klas",
+    "MATIERETABLEACTION": "Aksyon"
+  },
+
+
+
+
+  "TITLELISTTABLE": {
+    "TITLESUBJECT": "Lis Matyè",
+    "TITLEPARAMETER": "Lis Modalite pèman",
+    "TITLEACADEMICYEAR": "Lis Ane Akademik"
+  },
+
+
+
+
+  "TABLENOMBREDONNEES": {
+    "NOMBREDONNEES": "Matyè",
+    "NOMBREDONNEES_ANNEEACADEMIQUE": "Ane Akademik"
+
+  },
+
+
+
+  "ACTIONPOPUP": {
+    "SUPPRIMER": "Efase",
+    "MODIFIER": "Modifye",
+    "POPCONFIRMTITLE": "Ou si ke ou vle efase?",
+    "POPCONFIRMOUI" : "Wi",
+    "POPCONFIRMNON" : "Non"
+  },
+
+
+  "INPUTSEARCH": {
+    "ANNEEACADEM_DESCRIPTION_SEARCH": "Chèche ak Deskripsyon",
+    "ANNEEACADEM_STATUS_SEARCH": "Chèche ak Stati"
+
+  },
+
+  "BUTTONSEARCH": {
+    "SEARCH_BTN": "Chèche"
+  },
+
+
+  "TOOLTIP_BUTTON_MODIFIER": {
+    "BTN_UPDATE": "Modifye"
+  },
+
+
+  "STATUT_TOOLTIP_TABLE": {
+    "TOOLTIP_STATUT_TABLE": "Klike sou bouton an pou chanje stati ane akademik lan"
+  },
+
+  "BTN_STATUT": {
+    "STATUT_BTN": "Klike pou chanje ane akademik"
+  }
+
+}
+

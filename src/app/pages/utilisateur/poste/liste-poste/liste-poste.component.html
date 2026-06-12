@@ -1,0 +1,692 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Liste Postes et Permissions"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="showModal()"><i nz-icon nzType="plus"></i>Nouveau</button>
+<button nz-button nzType="primary" (click)="onLoad()" [nzLoading]="isSpinning"><i nz-icon nzType="reload"></i>Rafraichir</button>
+
+
+<form class="form-inline" #formSearch="ngForm" (ngSubmit)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="3">
+        <input type="text" nz-input placeholder="Nom..." ngModel name="nom"/>
+      </div>
+
+      <div nz-col [nzSpan]="3">
+        <input type="text" nz-input placeholder="Description..." ngModel name="description"/>
+      </div>
+
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i> Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+</form>
+
+
+
+
+<div nz-row [nzGutter]="10">
+
+  <div nz-col [nzSpan]="9">
+
+        <div class="table-responsive" *ngIf="postes">
+
+      <h6 class="text-center" style="font-size: large; color: #546E7A; background-color: #546E7A; font-weight: bolder"> <span style="font-size: large; color: #fafafa; background-color: #546E7A" class="badge badge-dark mr-1"> Liste Poste </span> </h6>
+      <table class="table table-sm table-bordered table-striped" *ngIf="postes">
+        <thead>
+        <tr>
+          <th>*</th>
+          <th>Nom poste</th>
+          <th>Description</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let p of postes">
+          <th scope="row">
+            <input type="radio" name="radio" (change)="setSelectedRow(p)" [checked]="p.id === selectedRow">
+          </th>
+          <td>{{p.nom}}</td>
+          <td>{{p.description}}</td>
+          <td>
+
+    <nz-button-group>
+
+            <button
+              class="btn ant-btn-danger"
+              nz-tooltip="Supprimer"
+              nz-popconfirm
+              nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?"
+              nzPopconfirmPlacement="left"
+              nzOkText="Oui"
+              nzCancelText="Non"
+              (nzOnConfirm)="onDelete(p.id)">
+              <i nz-icon nzType="delete">
+
+              </i>
+              
+            </button> 
+
+            <!--<button
+              class="btn ant-btn-primary"
+              nz-tooltip="Modifier" 
+              (click)="onUpdatePoste(p)">
+              <i nz-icon nzType="edit">
+              </i>
+            </button> -->
+          </nz-button-group>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+
+
+
+  <div nz-col [nzSpan]="15">
+
+    <form #formPermission="ngForm" *ngIf="ipermission">
+      <div class="table-responsive">
+        <h6 class="text-center" style="font-size: large; color: #546E7A; background-color: #546E7A; font-weight: bolder"> <span style="font-size: large; color: #fafafa; background-color: #546E7A" class="badge badge-dark mr-1"> Liste des permissions </span></h6>
+
+        <table style="float: left" class="table table-sm table-bordered table-striped">
+          <thead>
+          <tr>
+            <th>Permission</th>
+            <th style="text-align: center">Autorisee?</th>
+            <th>Permission</th>
+            <th style="text-align: center">Autorisee?</th>
+          </tr>
+          </thead>
+          <tbody>
+
+          <tr>
+            <input type="hidden" [ngModel]="ipermission?.superAdmin" name="superAdmin">
+            <td>Super admin toutes les permissions</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.superAdmin"
+                     (change)="onChangePermission()" name="superAdmin">
+
+
+              <input type="hidden" name="anneeAcademique">
+            <td>Gestion Annee Academique</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.anneeAcademique"
+                     (change)="onChangePermission()" name="anneeAcademique">
+            </td>
+          </tr>
+
+
+          <tr>
+
+            <input type="hidden" name="acceuil">
+            <td>Acceuil</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.acceuil"
+                     (change)="onChangePermission()" name="acceuil">
+
+
+            <td>Gestion Paiement</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.paiement"
+                     (change)="onChangePermission()" name="paiement">
+            </td>
+          </tr>
+
+
+          <tr>
+            <input type="hidden" name="inscription">
+            <td>Gestion Inscription</td>
+            <td style="text-align: center">
+
+              <input type="checkbox" [(ngModel)]="ipermission.inscription"
+                     (change)="onChangePermission()" name="inscription">
+            </td>
+
+            <td>Gestion Parametre Paiement</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.parametre"
+                     (change)="onChangePermission()" name="parametre">
+            </td>
+          </tr>
+
+
+          <tr>
+            <input type="hidden" name="cours">
+            <td>Gestion Cours</td>
+            <td style="text-align: center">
+
+              <input type="checkbox" [(ngModel)]="ipermission.cours"
+                     (change)="onChangePermission()" name="cours">
+            </td>
+
+            <td>Gestion Note</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.note"
+                     (change)="onChangePermission()" name="note">
+            </td>
+          </tr>
+
+
+          <tr>
+            <input type="hidden" name="poste">
+            <td>Gestion Poste et Permission</td>
+            <td style="text-align: center">
+
+              <input type="checkbox" [(ngModel)]="ipermission.poste"
+                     (change)="onChangePermission()" name="poste">
+            </td>
+
+            <td>Gestion Utilisateur</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.utilisateur"
+                     (change)="onChangePermission()" name="utilisateur">
+            </td>
+          </tr>
+
+
+          <tr>
+            <input type="hidden" name="professeur">
+            <td>Gestion Professeur</td>
+            <td style="text-align: center">
+
+              <input type="checkbox" [(ngModel)]="ipermission.professeur"
+                     (change)="onChangePermission()" name="professeur">
+            </td>
+
+            <td>Gestion Classe</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.classe"
+                     (change)="onChangePermission()" name="classe">
+            </td>
+          </tr>
+
+
+          <tr>
+            <input type="hidden" name="promotion">
+            <td>Gestion Promotion</td>
+            <td style="text-align: center">
+
+              <input type="checkbox" [(ngModel)]="ipermission.promotion"
+                     (change)="onChangePermission()" name="promotion">
+            </td>
+
+            <td>Gestion Section</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.section"
+                     (change)="onChangePermission()" name="section">
+            </td>
+          </tr>
+
+          <tr>
+            <input type="hidden" name="admin">
+            <td>Gestion Admin</td>
+            <td style="text-align: center">
+
+              <input type="checkbox" [(ngModel)]="ipermission.admin"
+                     (change)="onChangePermission()" name="admin">
+            </td>
+
+            <td>Gestion Bulletin</td>
+            <td style="text-align: center">
+              <input type="checkbox" [(ngModel)]="ipermission.bulletin"
+                     (change)="onChangePermission()" name="bulletin">
+            </td>
+          </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </form>
+
+  </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!--<div class="card mb-4">
+
+<div class="card-body row">
+
+
+  <div class="table-responsive col-md-4">
+
+    <h6 class="text-center">Liste Poste</h6>
+    <table class="table table-sm table-bordered table-striped" *ngIf="postes">
+      <thead>
+      <tr>
+        <th>#</th>
+        <th>Nom groupe</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let p of postes">
+        <th scope="row">
+          <input type="radio" name="radio" (change)="setSelectedRow(p)" [checked]="p.id === selectedRow">
+        </th>
+        <td>{{p.nom}}</td>
+        <td>{{p.description}}</td>
+        <td>
+
+          <button (click)="onDelete(p.id)" style="margin-right: 5px" title="Supprimer" class="btn-danger fa fa-trash-o"></button>
+          <button  (click)="onEdit(p.id)" title="Editer" class="btn-info fa fa-edit" ></button>
+
+          &lt;!&ndash;<nz-button-group>
+
+            <button
+              class="btn ant-btn-primary"
+              nz-tooltip="Modifier">
+              <i nz-icon nzType="edit">
+              </i>
+            </button>
+
+            <button
+              class="btn ant-btn-primary"
+              nz-tooltip="Modifier">
+              <i nz-icon nzType="edit">
+              </i>
+            </button>
+          </nz-button-group>&ndash;&gt;
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>-->
+
+
+
+
+
+
+
+
+
+  <!--<div class="col-md-8">
+    <form #formPermission="ngForm" >
+      <div class="table-responsive">
+        <h6 class="text-center">Liste des permissions | <span style="color: #464a4e">{{currentPoste?.nom}} {{currentPoste?.description}}</span></h6>
+        <table class="table table-sm table-bordered table-striped">
+
+          <thead>
+          <tr>
+            <th>Permission</th>
+            <th style="text-align: center">Autorisee?</th>
+            <th>Permission</th>
+            <th style="text-align: center">Autorisee?</th>
+          </tr>
+          </thead>
+
+
+          <tbody>
+
+          <tr>
+            <input type="hidden" [ngModel]="ipermission?.acceuil" name="acceuil">
+            <td>Super admin toutes les permissions</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.superAdmin"
+                     (change)="onChangePermission()" name="superAdmin">
+            </td>
+          </tr>
+
+
+          <tr>
+            <td>Gestion des inscription</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.inscription"
+                     (change)="onChangePermission()" name="inscription">
+            </td>
+          </tr>
+
+
+          <tr>
+            <td>Gestion des notes</td>
+            <td style="text-align: center">
+              <input type="checkbox" name="note" [checked]="ipermission?.note"
+                     (change)="onChangePermission()">
+            </td>
+          </tr>
+
+
+          <tr>
+            <td>Gestion des professeurs</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.professeur"
+                     (change)="onChangePermission()" name="professeur">
+            </td>
+          </tr>
+
+
+          <tr>
+            <td>Gestion des horaires</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.horaire"
+                     (change)="onChangePermission()" name="horaire">
+            </td>
+          </tr>
+
+
+          <tr>
+            <td>Gestion des cours</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.cours"
+                     (change)="onChangePermission()"
+                     name="cours">
+            </td>
+          </tr>
+          <tr>
+            <td>Gestion des classes</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.classe"
+                     (change)="onChangePermission()"
+                     name="classe">
+            </td>
+          </tr>
+          <tr>
+            <td>Gestion des modalités</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.parametre"
+                     (change)="onChangePermission()"
+                     name="parametre">
+            </td>
+            <td>Gestion des annees academiques</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.anneeAcademique"
+                     (change)="onChangePermission()"
+                     name="anneeAcademique">
+            </td>
+          </tr>
+          <tr>
+            <td>Gestion des promotions</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.promotion"
+                     (change)="onChangePermission()"
+                     name="promotion">
+            </td>
+          </tr>
+          <tr>
+            <td>Gestion des utilisateurs</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.utilisateur"
+                     (change)="onChangePermission()"
+                     name="utilisateur">
+            </td>
+            <td>Gestion des postes</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.poste"
+                     (change)="onChangePermission()"
+                     name="poste">
+            </td>
+          </tr>
+          <tr>
+            <td>Gestion des Permissions</td>
+            <td style="text-align: center">
+              <input type="checkbox" [checked]="ipermission?.permission"
+                     (change)="onChangePermission()"
+                     name="permission">
+            </td>
+            <td></td>
+            <td style="text-align: center">
+
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </form>
+  </div>-->
+
+
+
+
+
+
+
+<!--<div class="col-md-8">
+  <form #formPermission="ngForm">
+    <div class="table-responsive">
+      <h6 class="text-center">Liste des permissions | <span style="color: #464a4e">{{currentPoste?.nom}} {{currentPoste?.description}}</span></h6>
+      <table style="float: left" class="table table-sm table-bordered table-striped">
+        <thead>
+        <tr>
+          <th>Permission</th>
+          <th style="text-align: center">Autorisee?</th>
+          <th>Permission</th>
+          <th style="text-align: center">Autorisee?</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr>
+          <input type="hidden" [ngModel]="ipermission?.superAdmin" name="superAdmin">
+          <td>Super admin toutes les permissions</td>
+          <td style="text-align: center">
+            <input type="checkbox" [(ngModel)]="ipermission.superAdmin"
+                   (change)="onChangePermission()" name="superAdmin">
+
+
+            <input type="hidden" name="anneeAcademique">
+          <td>Annee Academique</td>
+          <td style="text-align: center">
+            <input type="checkbox" [(ngModel)]="ipermission.anneeAcademique"
+                   (change)="onChangePermission()" name="anneeAcademique">
+          </td>
+        </tr>
+
+
+        <tr>
+
+          <input type="hidden" name="acceuil">
+          <td>Acceuil</td>
+          <td style="text-align: center">
+            <input type="checkbox" [(ngModel)]="ipermission.acceuil"
+                   (change)="onChangePermission()" name="acceuil">
+
+
+          <td>Gestion Paiement</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.paiement"
+                   (change)="onChangePermission()" name="paiement">
+          </td>
+        </tr>
+
+        <tr>
+          <input type="hidden" name="inscription">
+          <td>Gestion Inscription</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.inscription"
+                   (change)="onChangePermission()" name="inscription">
+          </td>
+
+          <td>Parametre Paiement</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.parametre"
+                   (change)="onChangePermission()" name="parametre">
+          </td>
+        </tr>
+
+        <tr>
+          <input type="hidden" name="matiere">
+          <td>Gestion des Matieres</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.matiere"
+                   (change)="onChangePermission()" name="matiere">
+          </td>
+
+          <td>Gestion des Notes</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.note"
+                   (change)="onChangePermission()" name="note">
+          </td>
+        </tr>
+
+        <tr>
+          <input type="hidden" name="poste">
+          <td>Gestion des Postes</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.poste"
+                   (change)="onChangePermission()" name="poste">
+          </td>
+
+
+          <td>Gestion des Utilisateur</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.utilisateur"
+                   (change)="onChangePermission()" name="utilisateur">
+          </td>
+        </tr>
+
+
+        <tr>
+          <input type="hidden" name="professeur">
+          <td>Gestion des Professeur</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.professeur"
+                   (change)="onChangePermission()" name="professeur">
+          </td>
+
+
+          <td>Gestion des Classe</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.classe"
+                   (change)="onChangePermission()" name="classe">
+          </td>
+        </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>
+
+</div>-->
+
+<!--<nz-table #nzTable [nzData]="poste"
+          nzTableLayout="fixed"
+          nzBordered
+          [nzLoading]="isSpinning"
+          nzFooter="{{countNumber}}  Poste"
+          nzSize="middle"
+          nzPageSize="5">
+  <thead>
+  <tr>
+    <th>Créé par | Date Création</th>
+
+    <th nzCustomFilter>
+      Nom
+      <nz-filter-trigger [(nzVisible)]="visible" [nzActive]="searchValue.length > 0" [nzDropdownMenu]="menu">
+        <i nz-icon nzType="search"></i>
+      </nz-filter-trigger>
+    </th>
+
+    <th>Description</th>
+
+    <th>Action</th>
+
+
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let data of nzTable.data">
+    <td>{{data.createdBy}} | {{data.createdDate | date}}</td>
+    <td>{{ data.nom }}</td>
+    <td>{{ data.description}}</td>
+
+    <td>
+      <nz-button-group>
+
+        <button
+          class="btn ant-btn-primary"
+          nz-tooltip="Modifier"
+          (click)="onUpdatePoste(data)">
+          <i nz-icon nzType="edit">
+          </i>
+        </button>
+      </nz-button-group>
+    </td>
+  </tr>
+  </tbody>
+</nz-table>-->
+
+
+<!--<nz-dropdown-menu #menu="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown">
+    <div class="search-box">
+      <input type="text" nz-input placeholder="Recherche de nom" [(ngModel)]="searchValue" />
+      <button nz-button nzSize="small" nzType="primary" (click)="search()" class="search-button">
+        Recherche
+      </button>
+      <button nz-button nzSize="small" (click)="reset()">Réinitialiser</button>
+    </div>
+  </div>
+</nz-dropdown-menu>-->
+
+
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzOkText="ok"
+  nzFooter="Les champs avec * sont obligatoires"
+  nzCancelText="Annuler"
+  (nzOnOk)="handleOk()"
+  nzWidth="600px"
+  (nzOnCancel)="handleCancel()">
+  <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouveau Poste" nzOrientation="center"></nz-divider>
+
+  <form #formPoste="ngForm" (ngSubmit)="onSave(formPoste)">
+
+    <input type="hidden" name="creationUser" ngModel="creationUser" >
+    <input type="hidden" name="creationDate" ngModel="creationDate" >
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Nom</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="nom" placeholder="Nom" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Description</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="description" placeholder="Description" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item >
+      <nz-form-control>
+        <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button nz-button nzType="primary" type="submit" [disabled]="formPoste.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+
+</nz-modal>

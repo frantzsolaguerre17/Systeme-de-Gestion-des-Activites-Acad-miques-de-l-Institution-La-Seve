@@ -1,0 +1,122 @@
+{
+  "HOME": {
+    "TITLE": "Bonjour Angular avec ngx-translate !",
+    "TEXT": "Cette demo a ete cree avec ngx translate",
+    "SELECT": "Français",
+    "TITLECHOOSE": "Choisir Langue"
+  },
+
+  "MENU": {
+    "MENUHOME": "Accueil",
+    "MENUADMINISTRATION": "Administration",
+    "MENUDEVOIR": "Devoir",
+    "MENUECONOMAT": "Économat",
+    "MENUELEVE": "Élève",
+    "MENUPARAMETRE": "Modalité paiement",
+    "MENUPROFESSEUR": "Professeur",
+    "MENUUTILISATEUR": "Utilisateur"
+  },
+
+
+  "MENUITEM": {
+    "ANNEEACADEMIQUE": "Année académique",
+    "CLASSE": "Classe",
+    "HORAIRE": "Horaire",
+    "MATIERE" : "Matière",
+    "PROMOTION": "Promotion",
+    "SECTION": "Section",
+
+    "DEVOIR": "Devoir",
+
+    "PAYROLLPROFESSEUR": "Payroll Professeur",
+    "PAIEMENTELEVE": "Paiement Élève",
+    "INSCRIPTION": "Inscription",
+    "NOTE": "Note",
+    "RESULTATS": "Bulletin",
+    "PARAMETREPAIEMENT": "Modalité paiement",
+
+    "INFORMATIONPROFESSEUR": "Information Professeur",
+
+    "MENUUTILISATEUR": "Utilisateur",
+    "POSTE": "Poste",
+
+    "COURS": "Cours"
+
+  },
+
+
+  "NAVBAR": {
+    "CONNECTEDUSER": "Utilisateur Connecté",
+    "SIGNOUT": "Déconnexion"
+  },
+
+  "BUTTONNOUVEAU": {
+    "TITLE" : "Nouveau"
+  },
+
+  "BUTTONREFRESH": {
+    "TITLE" : "Rafraichir"
+  },
+
+  "TITLELISTTABLE": {
+    "TITLECLASSE": "Liste Classe",
+    "TITLEELEVE": "Liste Eleves",
+    "TITLESUBJECT": "Liste Matière",
+    "TITLEPARAMETER": "Liste Modalité paiement",
+    "TITLEACADEMICYEAR": "Liste Année Academique"
+  },
+
+
+
+  "TABLEHEADTITLE": {
+    "MATIERETABLECODE": "Code ",
+    "MATIERETABLENOM": "Nom",
+    "MATIERETABLEMAXIMUM": "Maximum",
+    "MATIERETABLECLASSE": "Classe",
+    "MATIERETABLEACTION": "Action"
+  },
+
+
+
+  "TABLENOMBREDONNEES": {
+    "NOMBREDONNEES": "Matière",
+    "NOMBREDONNEES_ANNEEACADEMIQUE": "Année Academique"
+
+  },
+
+
+
+  "ACTIONPOPUP": {
+    "SUPPRIMER": "Supprimer",
+    "MODIFIER": "Modifier",
+    "POPCONFIRMTITLE": "Êtes vous sûr de vouloir supprimer?",
+    "POPCONFIRMOUI" : "Oui",
+    "POPCONFIRMNON" : "Non"
+
+  },
+
+
+  "INPUTSEARCH": {
+    "ANNEEACADEM_DESCRIPTION_SEARCH": "Rechercher par status",
+    "ANNEEACADEM_STATUS_SEARCH": "Rechercher par status"
+
+  },
+
+  "BUTTONSEARCH": {
+    "SEARCH_BTN": "Rechercher"
+  },
+
+  "TOOLTIP_BUTTON_MODIFIER": {
+    "BTN_UPDATE": "Modifier"
+  },
+
+
+  "STATUT_TOOLTIP_TABLE": {
+    "TOOLTIP_STATUT_TABLE": "Cliquer sur le bouton pour changer le statut année academique"
+  },
+
+  "BTN_STATUT": {
+    "STATUT_BTN": "Cliquer pour changer statut année academique"
+  }
+
+}

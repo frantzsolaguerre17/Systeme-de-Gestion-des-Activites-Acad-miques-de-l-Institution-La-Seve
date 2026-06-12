@@ -1,0 +1,37 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Modifier Annee Academique"></nz-divider>
+
+<form #formPromotion="ngForm" (ngSubmit)="onSubmitUpdateAnneeAcademique(formPromotion)">
+
+  <nz-form-item>
+    <input class="form-control" type="hidden" [ngModel]="anneeacademique?.id" name="id" required>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Description</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" name="description" placeholder="Description" [ngModel]="anneeacademique?.description" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Statut</nz-form-label>
+      <nz-select nzPlaceHolder="Selectionner Annee Academique" name="statut" [ngModel]="anneeacademique?.statut" ngModel required>
+        <nz-option nzValue="COURANT" nzLabel="Courant"></nz-option>
+        <nz-option nzValue="INACTIF" nzLabel="Inactif"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <nz-form-item >
+    <nz-form-control>
+      <nz-form-control>
+        <button style="border-color: #546E7A; color: #546E7A" nz-button nzType="default" (click)="onSwitchToListAnneeAcademique()"><i nz-icon nzType="close"></i>Annuler</button>
+        <button style="background-color: #546E7A; border-color: #546E7A" nz-button nzType="primary" [disabled]="formPromotion.invalid" [nzLoading]="isSpinning"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-control>
+  </nz-form-item>
+</form>

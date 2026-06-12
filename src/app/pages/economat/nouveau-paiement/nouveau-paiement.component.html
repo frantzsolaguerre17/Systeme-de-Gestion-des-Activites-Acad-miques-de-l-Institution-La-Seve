@@ -1,0 +1,130 @@
+<!--<nz-page-header class="site-page-header"  nzBackIcon nzTitle="Title" nzSubtitle="This is a subtitle">
+</nz-page-header>-->
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="center" nzText="Nouveau Paiement | {{paiement?.eleve?.prenom}} {{paiement?.eleve?.nom}}"></nz-divider>
+
+
+
+<!--{{paiement?.eleve?.prenom}} {{paiement?.eleve?.nom}} -->
+
+
+<div style="background: #ECECEC;padding:30px;">
+
+  <nz-list nzGrid>
+    <div nz-row [nzGutter]="16">
+      <div style="font-size: 20px; font-weight: bolder;" nz-col [nzSpan]="8" *ngFor="let item of paiementDetails">
+        <nz-list-item>
+          <nz-card [nzTitle]="item.descriptionPaiement + ' | ' + item.montantAVerse + 'HTG'">
+            <span style="font-size: 20px;">{{item.versement + 'HTG'}} | {{item.statutPaiement}} </span>
+          </nz-card>
+        </nz-list-item>
+      </div>
+    </div>
+  </nz-list>
+
+  </div>
+
+ <!-- <div nz-row [nzGutter]="8">
+    <div nz-col [nzSpan]="8">
+      <nz-card nzTitle="VERSEMENT 1">
+        <p style="font-size: 22px;">{{paiement?.eleve?.parametrePaiement?.versement1 + 'HTG'}}</p>
+      </nz-card>
+    </div>
+    <div nz-col [nzSpan]="8">
+      <nz-card nzTitle="VERSEMENT 2">
+        <p style="font-size: 22px;">{{paiement?.eleve?.parametrePaiement?.versement2 + 'HTG'}}</p>
+      </nz-card>
+    </div>
+    <div nz-col [nzSpan]="8">
+      <nz-card nzTitle="VERSEMENT 3">
+        <p style="font-size: 22px;">{{paiement?.eleve?.parametrePaiement?.versement3 + 'HTG'}}</p>
+      </nz-card>
+    </div>
+  </div>
+</div>-->
+
+<!--
+<form nz-form [nzLayout]="'inline'" [formGroup]="paieFormGroup" (ngSubmit)="savePaiement()">
+
+  
+            <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Montant</nz-form-label>
+              <nz-input-group>
+                <input nz-input type="text"
+                       class="form-control"
+                       placeholder="0.00"
+                       formControlName="montant"
+                       name="montant"/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+        
+          <nz-form-item>
+
+         <nz-form-control>
+
+        <button nz-button nzType="default" (click)="onListPaiement()"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button style="background-color: #546E7A; color: white"  nz-button nzType="primary" [disabled]="paieFormGroup.invalid" [nzLoading]="isSpinning"><i nz-icon nzType="save"></i> Sauvegarder</button>
+      </nz-form-control>
+      </nz-form-item>
+        
+</form> -->
+
+
+
+
+
+<form nz-form [nzLayout]="'inline'" [formGroup]="paieFormGroup" (ngSubmit)="savePaiement()">
+
+    <nz-form-item>
+            <nz-form-control>
+              <nz-input-group>
+                <input nz-input type="text"
+                       class="form-control"
+                       placeholder=" montant 0.00HTG"
+                       formControlName="montant"
+                       name="montant"/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+
+  <nz-form-item>
+    <nz-form-control>
+      <button nz-button nzType="link" (click)="onListPaiement()"><i nz-icon nzType="close"></i>Annuler</button>
+
+      <button style="background-color: #546E7A; color: white"  nz-button nzType="primary" [disabled]="paieFormGroup.invalid" [nzLoading]="isSpinning"><i nz-icon nzType="save"></i> Sauvegarder</button>    </nz-form-control>
+  </nz-form-item>
+</form>
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="center" nzText="Journal des Paiements"></nz-divider>
+
+
+
+
+<nz-table #nzTable [nzData]="paiemetLogs"
+nzTableLayout="fixed"
+nzBordered
+[nzLoading]="isSpinning"
+nzSize="middle"
+nzPageSize="2">
+<thead>
+<tr>
+  <th>Créé par</th>
+  <th> Date Création</th>
+  <th>Montant</th>
+
+
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let data of nzTable.data">
+  <td>{{data?.createdBy}}</td>
+  <td>{{data?.createdDate | date : 'dd-MM-yyyy'}}</td>
+<td>{{data.montant + 'HTG'}}</td>
+</tr>
+</tbody>
+</nz-table>

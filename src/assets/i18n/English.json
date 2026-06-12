@@ -1,0 +1,132 @@
+{
+
+  "MENU": {
+    "MENUHOME": "Home",
+    "MENUADMINISTRATION": "Administration",
+    "MENUDEVOIR": "Homework",
+    "MENUECONOMAT": "Bursar Office",
+    "MENUELEVE": "Pupil",
+    "MENUPARAMETRE": "Payment Modality",
+    "MENUPROFESSEUR": "Teacher",
+    "MENUUTILISATEUR": "User"
+  },
+
+
+  "MENUITEM": {
+    "ANNEEACADEMIQUE": "Academic year",
+    "CLASSE": "Classroom",
+    "HORAIRE": "Schedule",
+    "MATIERE" : "Subject",
+    "PROMOTION": "Promotion",
+    "SECTION": "Section",
+
+    "DEVOIR": "Homework",
+
+    "PAYROLLPROFESSEUR": "Teacher Payroll",
+
+    "PAIEMENTELEVE": "Student payment",
+
+    "INSCRIPTION": "Registration",
+    "NOTE": "Note",
+    "RESULTATS": "Bulletin",
+
+    "PARAMETREPAIEMENT": "Payment Modality",
+
+    "INFORMATIONPROFESSEUR": "Teacher Information",
+
+    "MENUUTILISATEUR": "User",
+    "POSTE": "Post",
+
+    "COURS": "Course"
+
+
+  },
+
+
+  "NAVBAR": {
+    "CONNECTEDUSER": "Connected User",
+    "SIGNOUT": "Sign out"
+  },
+
+
+  "BUTTONNOUVEAU": {
+    "TITLE" : "New"
+  },
+
+  "BUTTONREFRESH": {
+    "TITLE" : "Refresh"
+  },
+
+
+  "TITLELISTTABLE": {
+    "TITLEPARAMETER": "List of Payment Modality",
+    "TITLEELEVE": "List of Students",
+    "TITLESUBJECT": "List of Subject",
+    "TITLEACADEMICYEAR": "List of Academic Year"
+  },
+
+
+  "TABLEHEADTITLE": {
+    "MATIERETABLECODE": "Code",
+    "MATIERETABLENOM": "Name",
+    "MATIERETABLEMAXIMUM": "Maximum",
+    "MATIERETABLECLASSE": "Classroom",
+    "MATIERETABLEACTION": "Action"
+  },
+
+
+  "TABLENOMBREDONNEES": {
+    "NOMBREDONNEES": "Subject",
+    "NOMBREDONNEES_ANNEEACADEMIQUE": "Academic Years"
+  },
+
+
+  "ACTIONPOPUP": {
+    "SUPPRIMER": "Delete",
+    "MODIFIER": "Edit",
+    "POPCONFIRMTITLE": "Are you sure you want to delete?",
+    "POPCONFIRMOUI" : "Yes",
+    "POPCONFIRMNON" : "No"
+  },
+
+  "INPUTSEARCH": {
+    "ANNEEACADEM_DESCRIPTION_SEARCH": "Search by description",
+    "ANNEEACADEM_STATUS_SEARCH": "Search by Status"
+
+  },
+
+
+  "BUTTONSEARCH": {
+    "SEARCH_BTN": "Search"
+  },
+
+
+  "TOOLTIP_BUTTON_MODIFIER": {
+    "BTN_UPDATE": "Update"
+  },
+
+  "STATUT_TOOLTIP_TABLE": {
+    "TOOLTIP_STATUT_TABLE": "Click on the button to change the academic year status"
+  },
+
+
+  "BTN_STATUT": {
+    "STATUT_BTN": "Click to change academic year status"
+  },
+
+  "MODIFIER_ANNEE_ACADEM_DIVIDER": {
+    "ANNEE_ACADEM_DIVIDER": "Update Academic Year"
+  },
+
+
+  "BTN_CANCEL": {
+    "CANCEL_UPDATE": "Cancel"
+  },
+
+  "BTN_SAVE_UPDATE": {
+    "SAVE_UPDATE": "Save"
+  }
+
+
+}
+

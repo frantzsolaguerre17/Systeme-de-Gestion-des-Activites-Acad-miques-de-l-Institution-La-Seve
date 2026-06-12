@@ -1,0 +1,128 @@
+<!--
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Modifier Parametre Paiement"></nz-divider>
+-->
+
+
+<form #formParametrePaiement="ngForm" (ngSubmit)="onSubmitUpdateParametrePaiement(formParametrePaiement)">
+
+  <aw-wizard>
+
+    <!-- STEP 1-->
+    <aw-wizard-step stepTitle="Étape 1">
+
+      <div class="centered-content">
+        <div>
+
+          <nz-form-item>
+            <input class="form-control" type="hidden" [ngModel]="parametrePaiement?.id" name="id" required>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Classe</nz-form-label>
+              <nz-select [compareWith]="compareWithEntity" nzPlaceHolder="Selectionner Classe" name="classe" [ngModel]="parametrePaiement?.classe" ngModel>
+                <nz-option *ngFor="let cls of classes" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Annee Academique</nz-form-label>
+              <nz-select [compareWith]="compareWithEntity" nzPlaceHolder="Selectionner Annee Academique" name="anneeacademique" [ngModel]="parametrePaiement?.anneeacademique">
+                <nz-option *ngFor="let ann of anneeacademiques" [nzValue]="ann" [nzLabel]="ann.description"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Description</nz-form-label>
+              <nz-select  nzPlaceHolder="Selectionner Description" name="description" [ngModel]="parametrePaiement?.description"  [(ngModel)]="optionValue" ngModel required>
+                <nz-option nzValue="REGULIER" nzLabel="Regulier"></nz-option>
+                <nz-option nzValue="DEMI_BOURSE" nzLabel="Demi Bourse"></nz-option>
+                <nz-option nzValue="BOURSE" nzLabel="Bourse"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Frais Inscription</nz-form-label>
+              <nz-input-group>
+                <input nz-input type="number" class="form-control" name="fraisInscription" placeholder="Frais Inscription en HTG" [ngModel]="parametrePaiement?.fraisInscription" ngModel required />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <div class="btn-group">
+            <button style="border-color: #546E7A" nz-button nzType="default" type="button" class="btn btn-secondary" (click)="onSwitchToListParametrePaiement()"><i nz-icon nzType="close"></i>Annuler</button>
+            <button nz-button nzType="primary" awNextStep type="button" class="btn btn-secondary" [disabled]="!formParametrePaiement.controls['classe'] || !formParametrePaiement.controls['anneeacademique'].valid
+                                                             || !formParametrePaiement.controls['description'].valid || !formParametrePaiement.controls['fraisInscription'].valid">Suivant </button>
+
+          </div>
+        </div>
+      </div>
+    </aw-wizard-step>
+
+
+    <!-- STEP 2-->
+    <aw-wizard-step stepTitle="Étape 2">
+
+      <nz-form-item>
+        <nz-form-control>
+          <nz-form-label nzRequired>Frais Admission</nz-form-label>
+          <nz-input-group>
+            <input nz-input type="number" class="form-control" name="fraisAdmission" placeholder="Frais Admission en HTG" [ngModel]="parametrePaiement?.fraisAdmission" ngModel required />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+        <nz-form-control>
+          <nz-form-label nzRequired>Versement 1</nz-form-label>
+          <nz-input-group>
+            <input [(ngModel)]="pp.versement1" nz-input type="number" class="form-control" name="versement1" placeholder="Versement 1 en HTG" [ngModel]="parametrePaiement?.versement1" ngModel required />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+
+      <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+        <nz-form-control>
+          <nz-form-label nzRequired>Versement 2</nz-form-label>
+          <nz-input-group>
+            <input [(ngModel)]="pp.versement2" nz-input type="number" class="form-control" name="versement2" placeholder="Versement 2 en HTG" [ngModel]="parametrePaiement?.versement2" ngModel required />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+
+      <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+        <nz-form-control>
+          <nz-form-label nzRequired>Versement 3</nz-form-label>
+          <nz-input-group>
+            <input [(ngModel)]="pp.versement3" nz-input type="number" class="form-control" name="versement3" placeholder="Versement 3 en HTG" [ngModel]="parametrePaiement?.versement3" ngModel required />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+
+      <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+        <nz-form-control>
+          <nz-form-label nzRequired>A Verser</nz-form-label>
+          <nz-input-group>
+            <input readonly [ngModel]="calculateTotalAmount()" [ngModel]="parametrePaiement?.aVerser" nz-input type="number" class="form-control" name="aVerser" placeholder="A Verser en HTG" ngModel required (ngModelChange)="calculateTotalAmount()" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+
+      <button nz-button nzType="primary" type="button" class="btn btn-secondary" awPreviousStep><i nz-icon nzType="left"></i>Précédent</button>
+      <button nz-button nzType="primary" type="submit" class="btn btn-secondary" style="background-color: #546E7A; color: white" [disabled]="formParametrePaiement.invalid"><i nz-icon nzType="save"></i> Sauvegarder</button>
+
+    </aw-wizard-step>
+  </aw-wizard>
+
+</form>

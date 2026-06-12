@@ -1,0 +1,14 @@
+[nz-button] {
+  margin-right: 7px;
+  margin-bottom: 10px;
+}
+
+[nz-input]{
+//margin-bottom: 17px;
+}
+
+.ant-btn-primary{
+  margin-right: 7px;
+  background-color: #546E7A;
+  border-color: #546E7A;
+}

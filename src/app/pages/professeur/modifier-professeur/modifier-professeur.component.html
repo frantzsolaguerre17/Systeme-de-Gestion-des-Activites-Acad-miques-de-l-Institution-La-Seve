@@ -1,0 +1,362 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px; " nzType="horizontal" nzOrientation="center" nzText="Modifier Professeur"></nz-divider>
+
+
+
+<form #formProfesseur="ngForm" (ngSubmit)="onSubmitUpdateProfesseur(formProfesseur)">
+
+
+  <aw-wizard>
+
+    <!-- STEP 1-->
+    <aw-wizard-step stepTitle="Étape 1">
+
+      <div class="centered-content">
+        <div>
+
+          <nz-form-item>
+            <input class="form-control" type="hidden" [ngModel]="professeur?.id" name="id" required>
+          </nz-form-item>
+
+          <nz-form-item>
+            <input class="form-control" type="hidden" [ngModel]="professeur?.code" name="code">
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Nom</nz-form-label>
+              <nz-input-group>
+                <input nz-input type="text" class="form-control" placeholder="Nom" [ngModel]="professeur?.nom" name="nom" ngModel required/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Prenom</nz-form-label>
+              <nz-input-group>
+                <input nz-input type="text" class="form-control" name="prenom" placeholder="Prenom" [ngModel]="professeur?.prenom" ngModel required/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Sexe</nz-form-label>
+              <nz-select  nzPlaceHolder="Selectionner Sexe" name="sexe" [ngModel]="professeur?.sexe" ngModel required>
+                <nz-option nzValue="MASCULIN" nzLabel="Masculin"></nz-option>
+                <nz-option nzValue="FEMININ" nzLabel="Feminin"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Adresse</nz-form-label>
+              <nz-input-group>
+                <input nz-input type="text" class="form-control" name="adresse" placeholder="Adresse" [ngModel]="professeur?.adresse" ngModel required/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <div class="btn-group">
+
+            <button style="border-color: #546E7A" nz-button nzType="default" type="button" class="btn btn-secondary" (click)="onSwitchListProfesseur()"><i nz-icon nzType="close"></i>Annuler</button>
+            <button nz-button nzType="primary" awNextStep type="button" class="btn btn-secondary"  [disabled]="!formProfesseur.controls['nom'] || !formProfesseur.controls['nom'].valid
+                                                                                                            || !formProfesseur.controls['prenom'].valid || !formProfesseur.controls['prenom'].valid
+                                                                                                            || !formProfesseur.controls['sexe'].valid || !formProfesseur.controls['sexe'].valid
+                                                                                                            ||!formProfesseur.controls['adresse'].valid || !formProfesseur.controls['adresse'].valid">Suivant <i nz-icon nzType="right"></i></button>
+
+          </div>
+        </div>
+      </div>
+    </aw-wizard-step>
+
+
+    <!-- STEP 2-->
+    <aw-wizard-step stepTitle="Étape 2">
+
+      <nz-form-item>
+        <nz-form-control>
+          <nz-form-label nzRequired>Telephone</nz-form-label>
+          <nz-input-group>
+            <input nz-input type="text" class="form-control" name="tlf" placeholder="Telephone" [ngModel]="professeur?.tlf" ngModel required/>
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control>
+          <nz-form-label nzRequired>Email</nz-form-label>
+          <nz-input-group>
+            <input nz-input type="text" class="form-control" name="email" placeholder="Email" [ngModel]="professeur?.email" ngModel required/>
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control>
+          <nz-form-label nzRequired>Niveau</nz-form-label>
+          <nz-select  nzPlaceHolder="Selectionner Niveau" name="niveau" [ngModel]="professeur?.niveau" ngModel required>
+            <nz-option nzValue="LICENCE" nzLabel="Licence"></nz-option>
+            <nz-option nzValue="MAITRISE" nzLabel="Maitrise"></nz-option>
+            <nz-option nzValue="DOCTORAT" nzLabel="Doctorat"></nz-option>
+
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control>
+          <nz-form-label nzRequired>Matiere (s) enseignée (s)</nz-form-label>
+          <nz-select [compareWith]="compareWithEntity" nzMode="multiple" nzPlaceHolder="Selectionner Matiere" [ngModel]="professeur?.courEnseigners" name="courEnseigners" [(ngModel)]="listOfSelectedValue" ngModel required >
+            <nz-option *ngFor="let mat of cours" [nzValue]="mat" [nzLabel]="mat.description"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item> 
+
+
+      <!--
+
+            <button style="background-color: #546E7A; color: white" nz-button nzType="default" awPreviousStep><i nz-icon nzType="left"></i>Précédent</button>
+      -->
+      <button nz-button nzType="primary" type="button" class="btn btn-secondary" awPreviousStep><i nz-icon nzType="left"></i>Précédent</button>
+      <button nz-button nzType="primary" class="btn btn-secondary" style="background-color: #546E7A; color: white"  [disabled]="formProfesseur.invalid"><i nz-icon nzType="save"></i> Sauvegarder</button>
+
+    </aw-wizard-step>
+  </aw-wizard>
+
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
+<form  #formProfesseur="ngForm" (ngSubmit)="onSubmitUpdateProfesseur(formProfesseur)">
+
+  <nz-form-item>
+    <input class="form-control" type="hidden" [ngModel]="professeur?.id" name="id" required>
+  </nz-form-item>
+
+  <nz-form-item>
+    <input class="form-control" type="hidden" [ngModel]="professeur?.code" name="code">
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Nom Complet</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" placeholder="Nom Complet" [ngModel]="professeur?.nom" name="nomComplet" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <nz-input-group [nzSize]="'large'">
+    <div nz-row [nzGutter]="12">
+
+      <div nz-col nzSpan="12">
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Sexe</nz-form-label>
+      <nz-select  nzPlaceHolder="Selectionner Sexe" [ngModel]="professeur?.sexe" name="sexe" ngModel required>
+        <nz-option nzValue="MASCULIN" nzLabel="Masculin"></nz-option>
+        <nz-option nzValue="FEMININ" nzLabel="Feminin"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+      </div>
+
+ <div nz-col nzSpan="12">
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Adresse</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" [ngModel]="professeur?.adresse" name="adresse" placeholder="Adresse" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+ </div>
+    </div>
+  </nz-input-group>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Telephone</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" [ngModel]="professeur?.tlf" name="tlf" placeholder="Telephone" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <nz-input-group [nzSize]="'large'">
+    <div nz-row [nzGutter]="12">
+
+      <div nz-col nzSpan="12">
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Email</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" [ngModel]="professeur?.email" name="email" placeholder="Email" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+
+      <div nz-col nzSpan="12">
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Matiere (s) enseignée (s)</nz-form-label>
+            <nz-select nzMode="multiple" nzPlaceHolder="Selectionner Matiere" [ngModel]="professeur?.matiereEnseigners" name="matiereEnseigners" [(ngModel)]="listOfSelectedValue">
+              <nz-option *ngFor="let mat of matieres" [nzValue]="mat" [nzLabel]="mat.nom" [nzHide]="!isNotSelected(mat.nom)"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </nz-input-group>
+
+  <nz-form-item >
+    <nz-form-control>
+      <button nz-button nzType="default" [nzSize]="" (click)="onSwitchToListProfesseur()"><i nz-icon nzType="close"></i>Annuler</button>
+      <button nz-button nzType="primary"><i nz-icon nzType="save"></i>Sauvegarder</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>
+
+&lt;!&ndash;
+
+<nz-input-group [nzSize]="'large'">
+  <div nz-row [nzGutter]="12">
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+        <nz-form-label nzRequired>Nom</nz-form-label>
+      <input type="text" nz-input [ngModel]="'0571'" />
+    </nz-form-control>
+
+    </nz-form-item>
+    </div>
+
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+          <nz-form-label nzRequired>Prenom</nz-form-label>
+      <input type="text" nz-input [ngModel]="'26888888'" />
+        </nz-form-control>
+
+      </nz-form-item>
+    </div>
+  </div>
+</nz-input-group>
+
+
+<nz-input-group [nzSize]="'large'">
+  <div nz-row [nzGutter]="12">
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+          <nz-form-label nzRequired>Sexe</nz-form-label>
+          <input type="text" nz-input [ngModel]="'0571'" />
+        </nz-form-control>
+
+      </nz-form-item>
+    </div>
+
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+          <nz-form-label nzRequired>Adresse</nz-form-label>
+          <input type="text" nz-input [ngModel]="'26888888'" />
+        </nz-form-control>
+
+      </nz-form-item>
+    </div>
+  </div>
+</nz-input-group>
+
+
+
+<nz-input-group [nzSize]="'large'">
+  <div nz-row [nzGutter]="12">
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+          <nz-form-label nzRequired>Telephone</nz-form-label>
+          <input type="text" nz-input [ngModel]="'0571'" />
+        </nz-form-control>
+
+      </nz-form-item>
+    </div>
+
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+          <nz-form-label nzRequired>Email</nz-form-label>
+          <input type="text" nz-input [ngModel]="'26888888'" />
+        </nz-form-control>
+
+      </nz-form-item>
+    </div>
+  </div>
+</nz-input-group>
+
+
+<nz-input-group [nzSize]="'large'">
+  <div nz-row [nzGutter]="12">
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+          <nz-form-label nzRequired>CIN ou NIF</nz-form-label>
+          <input type="text" nz-input [ngModel]="'0571'" />
+        </nz-form-control>
+
+      </nz-form-item>
+    </div>
+
+
+    <div nz-col nzSpan="12">
+      <nz-form-item>
+
+        <nz-form-control>
+          <nz-form-label nzRequired>Matiere Enseignees</nz-form-label>
+          <input type="text" nz-input [ngModel]="'26888888'" />
+        </nz-form-control>
+
+      </nz-form-item>
+    </div>
+  </div>
+</nz-input-group>
+
+
+<nz-form-item >
+  <nz-form-control>
+    <button nz-button nzType="default"><i nz-icon nzType="close"></i>Annuler</button>
+    <button nz-button nzType="primary"><i nz-icon nzType="save"></i>Sauvegarder</button>
+  </nz-form-control>
+</nz-form-item>
+&ndash;&gt;-->

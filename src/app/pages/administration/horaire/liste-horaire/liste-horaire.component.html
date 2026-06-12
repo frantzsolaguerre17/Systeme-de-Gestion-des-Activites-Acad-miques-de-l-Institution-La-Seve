@@ -1,0 +1,1277 @@
+
+<button nz-button nzType="link" (click)="onListProgrammationCours()" ><i nz-icon nzType="arrow-left"></i>Retour</button>
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Horaire : {{groupe?.classe?.nom + ' ' + ' | Annee academique: '+ groupe?.anneeAcademique?.description}}"></nz-divider>
+
+
+<!--<button nz-button nzType="primary" (click)="showModal()"><i nz-icon nzType="plus"></i>Nouveau</button>
+<button nz-button nzType="primary" (click)="onLoad()" [nzLoading]="isSpinning"><i nz-icon nzType="reload"></i>Rafraichir</button>-->
+
+
+
+<form class="form-inline" #formSearch="ngForm" (ngSubmit)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="3">
+        <input type="text" nz-input placeholder="Code..." ngModel name="code"/>
+      </div>
+
+      <div nz-col [nzSpan]="3">
+        <input type="text" nz-input placeholder="Description..." ngModel name="description"/>
+      </div>
+
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i> Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+</form>
+
+
+
+
+<div nz-row [nzGutter]="10">
+
+  <div nz-col [nzSpan]="9">
+
+    <h6 class="text-center" style="font-size: large; color: #546E7A; background-color: #546E7A; font-weight: bolder"> <span style="font-size: large; color: #fafafa; background-color: #546E7A" class="badge badge-dark mr-1"> Cours </span> </h6>
+    <nz-table
+      #basicTable
+      [nzData]="cours"
+      [nzLoading]="isSpinning"
+      nzSize="middle"
+      nzFooter="."
+      nzBordered
+      nzPageSize="5"
+      nztablelayout="fixed">
+      <thead>
+      <tr>
+        <th nzWidth="7%">Code</th>
+        <th nzWidth="7%">Description</th>
+        <th nzWidth="3%">Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let data of basicTable.data">
+        <td>{{data?.code}}</td>
+        <td>{{data?.description}}</td>
+        <td>
+          <nz-button-group>
+
+            <button
+              class="btn ant-btn-primary"
+              nz-tooltip="Ajouter Cours"
+              (click)="showModal(data)">
+              <i nz-icon nzType="plus">
+              </i>
+            </button>
+          </nz-button-group>
+
+        </td>
+      </tr>
+      </tbody>
+    </nz-table>
+
+
+    <!--<div class="table-responsive">
+
+      <h6 class="text-center" style="font-size: large; color: #546E7A; background-color: #546E7A; font-weight: bolder"> <span style="font-size: large; color: #fafafa; background-color: #546E7A" class="badge badge-dark mr-1"> Cours </span> </h6>
+      <table class="table table-sm table-bordered table-striped">
+        <thead>
+        <tr>
+          <th>Code</th>
+          <th>Nom</th>
+          <th Width="3%">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let cou of cours">
+          <td>{{cou.code}}</td>
+          <td>{{cou.description}}</td>
+          <td>
+
+            <nz-button-group>
+
+              <button
+                class="btn ant-btn-primary"
+                nz-tooltip="Ajouter Cours"
+                (click)="showModal(cou)">
+                <i nz-icon nzType="plus">
+                </i>
+              </button>
+            </nz-button-group>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+    </div>-->
+
+  </div>
+
+  <div nz-col [nzSpan]="15">
+
+    <h6 class="text-center" style="font-size: large; color: #546E7A; background-color: #546E7A; font-weight: bolder"> <span style="font-size: large; color: #fafafa; background-color: #546E7A" class="badge badge-dark mr-1"> Horaire </span> </h6>
+    <nz-table
+      #basicTable
+      [nzData]="listProgCourSess"
+      [nzLoading]="isSpinning"
+      nzSize="middle"
+      nzFooter="."
+      nzBordered
+      nzPageSize="5"
+      nztablelayout="fixed">
+      <thead>
+      <tr>
+        <th>Jour</th>
+        <th>Heure</th>
+        <th>Cours</th>
+        <th>Coefficient</th>
+        <th>Professeur</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let data of listProgCourSess">
+       <td>{{data.jour}}</td>
+       <td>{{data.heureDebut}} - {{data?.heureFin}}</td>
+       <td>{{data.cours?.description}}</td>
+       <td>{{data.noteBase}}</td>
+        <td>{{data?.professeur?.nom + ' ' + data?.professeur?.prenom}}</td>
+        <td>
+          <nz-button-group>
+
+            <button
+              class="btn ant-btn-danger"
+              nz-tooltip="Supprimer"
+              nz-popconfirm
+              nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?"
+              nzPopconfirmPlacement="left"
+              nzOkText="Oui"
+              nzCancelText="Non"
+              (nzOnConfirm)="onDelete(data.id)">
+              <i nz-icon nzType="delete">
+              </i>
+            </button>
+          </nz-button-group>
+        </td>
+      </tr>
+      </tbody>
+    </nz-table>
+
+
+
+
+  <!--  <div class="table-responsive">
+
+      <h6 class="text-center" style="font-size: large; color: #546E7A; background-color: #546E7A; font-weight: bolder"> <span style="font-size: large; color: #fafafa; background-color: #546E7A" class="badge badge-dark mr-1"> Horaire </span> </h6>
+      <table class="table table-sm table-bordered table-striped">
+        <thead>
+        <tr>
+          <th>Professeur</th>
+          <th>Cours</th>
+          <th>Base</th>
+          <th>Jour</th>
+          <th>Heure</th>
+          <th>Action</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let prog of listProgCourSess">
+          <td>{{prog?.professeur?.nom + ' ' + prog?.professeur?.prenom}}</td>
+          <td>{{prog?.cours?.description}}</td>
+          <td>{{prog?.noteBase}} /{{prog?.coefficient}}</td>
+          <td>{{prog?.jour}}</td>
+          <td>{{prog?.heureDebut}} - {{prog?.heureFin}}</td>
+          <td>
+
+            <nz-button-group>
+
+              <button
+                class="btn ant-btn-danger"
+                nz-tooltip="Delete">
+                <i nz-icon nzType="delete">
+                </i>
+              </button>
+            </nz-button-group>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+    </div>
+-->
+
+
+
+
+   <!-- <div class="table-responsive">
+      <table class="table table-sm table-bordered table-striped">
+        <thead>
+        <th>Professeur</th>
+        <th>Cours</th>
+        <th>Base</th>
+        <th>Jour</th>
+        <th>Heure</th>
+        <th>Classe</th>
+        <th></th>
+        </thead>
+        <tbody>
+        <tr *ngFor="let prog of listProgCourSess">
+          <td>{{prog?.professeur?.nom + ' ' + prog?.professeur?.prenom}}</td>
+          <td><small class="text-dark">{{prog?.cours?.description}}</small></td>
+          <td><small class="text-dark">{{prog?.noteBase}} /{{prog?.coefficient}}</small></td>
+          <td>{{prog.jour}}</td>
+          <td>{{prog?.heureDebut}}-{{prog?.heureFin}}</td>
+          <td>{{prog?.heureDebut}}-{{prog?.heureFin}}</td>
+
+&lt;!&ndash;
+          <td>{{prog?.c?.localisation + ' ' + prog?.salle?.description}}</td>
+&ndash;&gt;
+          <td>
+            <button (click)="onDelete(prog.id)" class="btn-danger fa fa-trash"></button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>-->
+
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!--<div class="card mb-4">
+
+<div class="card-body row">
+
+
+  <div class="table-responsive col-md-4">
+
+    <h6 class="text-center">Liste Poste</h6>
+    <table class="table table-sm table-bordered table-striped" *ngIf="postes">
+      <thead>
+      <tr>
+        <th>#</th>
+        <th>Nom groupe</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let p of postes">
+        <th scope="row">
+          <input type="radio" name="radio" (change)="setSelectedRow(p)" [checked]="p.id === selectedRow">
+        </th>
+        <td>{{p.nom}}</td>
+        <td>{{p.description}}</td>
+        <td>
+
+          <button (click)="onDelete(p.id)" style="margin-right: 5px" title="Supprimer" class="btn-danger fa fa-trash-o"></button>
+          <button  (click)="onEdit(p.id)" title="Editer" class="btn-info fa fa-edit" ></button>
+
+          &lt;!&ndash;<nz-button-group>
+
+            <button
+              class="btn ant-btn-primary"
+              nz-tooltip="Modifier">
+              <i nz-icon nzType="edit">
+              </i>
+            </button>
+
+            <button
+              class="btn ant-btn-primary"
+              nz-tooltip="Modifier">
+              <i nz-icon nzType="edit">
+              </i>
+            </button>
+          </nz-button-group>&ndash;&gt;
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>-->
+
+
+
+
+
+
+
+
+
+<!--<div class="col-md-8">
+  <form #formPermission="ngForm" >
+    <div class="table-responsive">
+      <h6 class="text-center">Liste des permissions | <span style="color: #464a4e">{{currentPoste?.nom}} {{currentPoste?.description}}</span></h6>
+      <table class="table table-sm table-bordered table-striped">
+
+        <thead>
+        <tr>
+          <th>Permission</th>
+          <th style="text-align: center">Autorisee?</th>
+          <th>Permission</th>
+          <th style="text-align: center">Autorisee?</th>
+        </tr>
+        </thead>
+
+
+        <tbody>
+
+        <tr>
+          <input type="hidden" [ngModel]="ipermission?.acceuil" name="acceuil">
+          <td>Super admin toutes les permissions</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.superAdmin"
+                   (change)="onChangePermission()" name="superAdmin">
+          </td>
+        </tr>
+
+
+        <tr>
+          <td>Gestion des inscription</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.inscription"
+                   (change)="onChangePermission()" name="inscription">
+          </td>
+        </tr>
+
+
+        <tr>
+          <td>Gestion des notes</td>
+          <td style="text-align: center">
+            <input type="checkbox" name="note" [checked]="ipermission?.note"
+                   (change)="onChangePermission()">
+          </td>
+        </tr>
+
+
+        <tr>
+          <td>Gestion des professeurs</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.professeur"
+                   (change)="onChangePermission()" name="professeur">
+          </td>
+        </tr>
+
+
+        <tr>
+          <td>Gestion des horaires</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.horaire"
+                   (change)="onChangePermission()" name="horaire">
+          </td>
+        </tr>
+
+
+        <tr>
+          <td>Gestion des cours</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.cours"
+                   (change)="onChangePermission()"
+                   name="cours">
+          </td>
+        </tr>
+        <tr>
+          <td>Gestion des classes</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.classe"
+                   (change)="onChangePermission()"
+                   name="classe">
+          </td>
+        </tr>
+        <tr>
+          <td>Gestion des modalités</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.parametre"
+                   (change)="onChangePermission()"
+                   name="parametre">
+          </td>
+          <td>Gestion des annees academiques</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.anneeAcademique"
+                   (change)="onChangePermission()"
+                   name="anneeAcademique">
+          </td>
+        </tr>
+        <tr>
+          <td>Gestion des promotions</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.promotion"
+                   (change)="onChangePermission()"
+                   name="promotion">
+          </td>
+        </tr>
+        <tr>
+          <td>Gestion des utilisateurs</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.utilisateur"
+                   (change)="onChangePermission()"
+                   name="utilisateur">
+          </td>
+          <td>Gestion des postes</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.poste"
+                   (change)="onChangePermission()"
+                   name="poste">
+          </td>
+        </tr>
+        <tr>
+          <td>Gestion des Permissions</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.permission"
+                   (change)="onChangePermission()"
+                   name="permission">
+          </td>
+          <td></td>
+          <td style="text-align: center">
+
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>-->
+
+
+
+
+
+
+
+<!--<div class="col-md-8">
+  <form #formPermission="ngForm">
+    <div class="table-responsive">
+      <h6 class="text-center">Liste des permissions | <span style="color: #464a4e">{{currentPoste?.nom}} {{currentPoste?.description}}</span></h6>
+      <table style="float: left" class="table table-sm table-bordered table-striped">
+        <thead>
+        <tr>
+          <th>Permission</th>
+          <th style="text-align: center">Autorisee?</th>
+          <th>Permission</th>
+          <th style="text-align: center">Autorisee?</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr>
+          <input type="hidden" [ngModel]="ipermission?.superAdmin" name="superAdmin">
+          <td>Super admin toutes les permissions</td>
+          <td style="text-align: center">
+            <input type="checkbox" [(ngModel)]="ipermission.superAdmin"
+                   (change)="onChangePermission()" name="superAdmin">
+
+
+            <input type="hidden" name="anneeAcademique">
+          <td>Annee Academique</td>
+          <td style="text-align: center">
+            <input type="checkbox" [(ngModel)]="ipermission.anneeAcademique"
+                   (change)="onChangePermission()" name="anneeAcademique">
+          </td>
+        </tr>
+
+
+        <tr>
+
+          <input type="hidden" name="acceuil">
+          <td>Acceuil</td>
+          <td style="text-align: center">
+            <input type="checkbox" [(ngModel)]="ipermission.acceuil"
+                   (change)="onChangePermission()" name="acceuil">
+
+
+          <td>Gestion Paiement</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.paiement"
+                   (change)="onChangePermission()" name="paiement">
+          </td>
+        </tr>
+
+        <tr>
+          <input type="hidden" name="inscription">
+          <td>Gestion Inscription</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.inscription"
+                   (change)="onChangePermission()" name="inscription">
+          </td>
+
+          <td>Parametre Paiement</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.parametre"
+                   (change)="onChangePermission()" name="parametre">
+          </td>
+        </tr>
+
+        <tr>
+          <input type="hidden" name="matiere">
+          <td>Gestion des Matieres</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.matiere"
+                   (change)="onChangePermission()" name="matiere">
+          </td>
+
+          <td>Gestion des Notes</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.note"
+                   (change)="onChangePermission()" name="note">
+          </td>
+        </tr>
+
+        <tr>
+          <input type="hidden" name="poste">
+          <td>Gestion des Postes</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.poste"
+                   (change)="onChangePermission()" name="poste">
+          </td>
+
+
+          <td>Gestion des Utilisateur</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.utilisateur"
+                   (change)="onChangePermission()" name="utilisateur">
+          </td>
+        </tr>
+
+
+        <tr>
+          <input type="hidden" name="professeur">
+          <td>Gestion des Professeur</td>
+          <td style="text-align: center">
+
+            <input type="checkbox" [checked]="ipermission?.professeur"
+                   (change)="onChangePermission()" name="professeur">
+          </td>
+
+
+          <td>Gestion des Classe</td>
+          <td style="text-align: center">
+            <input type="checkbox" [checked]="ipermission?.classe"
+                   (change)="onChangePermission()" name="classe">
+          </td>
+        </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>
+
+</div>-->
+
+<!--<nz-table #nzTable [nzData]="poste"
+          nzTableLayout="fixed"
+          nzBordered
+          [nzLoading]="isSpinning"
+          nzFooter="{{countNumber}}  Poste"
+          nzSize="middle"
+          nzPageSize="5">
+  <thead>
+  <tr>
+    <th>Créé par | Date Création</th>
+
+    <th nzCustomFilter>
+      Nom
+      <nz-filter-trigger [(nzVisible)]="visible" [nzActive]="searchValue.length > 0" [nzDropdownMenu]="menu">
+        <i nz-icon nzType="search"></i>
+      </nz-filter-trigger>
+    </th>
+
+    <th>Description</th>
+
+    <th>Action</th>
+
+
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let data of nzTable.data">
+    <td>{{data.createdBy}} | {{data.createdDate | date}}</td>
+    <td>{{ data.nom }}</td>
+    <td>{{ data.description}}</td>
+
+    <td>
+      <nz-button-group>
+
+        <button
+          class="btn ant-btn-primary"
+          nz-tooltip="Modifier"
+          (click)="onUpdatePoste(data)">
+          <i nz-icon nzType="edit">
+          </i>
+        </button>
+      </nz-button-group>
+    </td>
+  </tr>
+  </tbody>
+</nz-table>-->
+
+
+<!--<nz-dropdown-menu #menu="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown">
+    <div class="search-box">
+      <input type="text" nz-input placeholder="Recherche de nom" [(ngModel)]="searchValue" />
+      <button nz-button nzSize="small" nzType="primary" (click)="search()" class="search-button">
+        Recherche
+      </button>
+      <button nz-button nzSize="small" (click)="reset()">Réinitialiser</button>
+    </div>
+  </div>
+</nz-dropdown-menu>-->
+
+
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzOkText="ok"
+  nzFooter="Les champs avec * sont obligatoires"
+  nzCancelText="Annuler"
+  (nzOnOk)="handleOk()"
+  nzWidth="600px"
+  (nzOnCancel)="handleCancel()">
+  <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Ajouter Cours Horaire" nzOrientation="center"></nz-divider>
+  <nz-divider style="color: #03A9F4; font-weight: bold; font-size: 20px" nzText="{{ tmpCour?.description}}" nzOrientation="center"></nz-divider>
+
+  <form #formData="ngForm" (ngSubmit)="onAddHoraire(formData)">
+    <input type="hidden" [ngModel]="tmpCour"  name="cours" required>
+    <input type="hidden" [ngModel]="groupe"  name="groupe" required>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Professeur</nz-form-label>
+        <nz-select nzPlaceHolder="Selectionner Professeur" name="professeur" ngModel required>
+          <nz-option *ngFor="let prf of professeurs" [nzValue]="prf" [nzLabel]="prf?.nom + ' ' + prf?.prenom"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Jour</nz-form-label>
+        <nz-select nzPlaceHolder="Selectionner Jour" name="jour" ngModel required>
+          <nz-option nzValue="LUNDI" nzLabel="LUNDI"></nz-option>
+          <nz-option nzValue="MARDI" nzLabel="MARDI"></nz-option>
+          <nz-option nzValue="MERCREDI" nzLabel="MERCREDI"></nz-option>
+          <nz-option nzValue="JEUDI" nzLabel="JEUDI"></nz-option>
+          <nz-option nzValue="VENDREDI" nzLabel="VENDREDI"></nz-option>
+          <nz-option nzValue="SAMEDI" nzLabel="SAMEDI"></nz-option>
+          <nz-option nzValue="DIMACNHE" nzLabel="DIMACNHE"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col nzSpan="12">
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Heure Debut</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="time" class="form-control" name="heureDebut" placeholder="Heure Debut" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+      </div>
+
+      <div nz-col nzSpan="12">
+      <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Heure Fin</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="time" class="form-control" name="heureFin" placeholder="Heure Fin" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+      </div>
+
+    </div>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Note de base</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="number" class="form-control" name="noteBase" placeholder="Note de Base" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item >
+      <nz-form-control>
+        <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button nz-button nzType="primary" type="submit" [disabled]="formData.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+
+</nz-modal>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
+<button nz-button nzType="link" ><i nz-icon nzType="arrow-left"></i>Retour</button>
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Annee Academique :  - Horaire : "></nz-divider>
+
+&lt;!&ndash;
+<nz-divider  style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText=""></nz-divider>
+&ndash;&gt;
+
+<nz-tabset [nzSize]="'large'"
+            [nzType]="'line'"
+            [nzTabBarGutter]="170">
+  <nz-tab nzTitle="LUDNI">
+    <button nz-button nzType="link" (click)="showModal()"><i nz-icon nzType="plus"></i>Ajouter</button>
+
+    <nz-table  #sortTable
+               [nzData]="horaire"
+               nzSize="middle"
+               nzFooter=""
+               [nzShowPagination]="false"
+               nzBordered
+               nztablelayout="fixed">
+      <thead>
+      <tr>
+        <th style="font-weight: bolder; font-size: x-large">Heure <i nz-icon nzType="calendar"></i> </th>
+        <th style="font-weight: bolder; font-size: x-large">Matiere <i nz-icon nzType="read"></i></th>
+        <th style="font-weight: bolder; font-size: x-large" nzWidth="22%">Professeur <i nz-icon nzType="user"></i></th>
+        <th nzWidth="3%">
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+
+      <tr *ngFor="let data of sortTable.data">
+        <td>{{data?.heureDebut}} -{{data?.heureFin}}</td>
+        <td>{{data?.matiere?.nom}}</td>
+        <td>{{data?.professeur?.nom}} {{data?.professeur?.prenom}}</td>
+        <td>
+          <nz-button-group>
+            <button
+              class="btn"
+              nz-tooltip="Supprimer">
+              <i nz-icon nzType="delete">
+              </i>
+            </button>
+          </nz-button-group>
+        </td>
+      </tr>
+
+      </tbody>
+    </nz-table>
+
+
+    <nz-modal
+      [(nzVisible)]="isVisible"
+      nzOkText="ok"
+      nzFooter="Les champs avec * sont obligatoires"
+      nzCancelText="Annuler"
+      (nzOnOk)="handleOk()"
+      nzWidth="600px"
+      (nzOnCancel)="handleCancel()">
+      <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouveau Cour" nzOrientation="center"></nz-divider>
+
+      <form #formHoraire="ngForm">
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Matiere</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="matiere" required>
+              <nz-option *ngFor="let mat of matiere" [nzValue]="mat" [nzLabel]="mat.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Jour</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="jour" required>
+              <nz-option nzValue="LUNDI" nzLabel="LUNDI"></nz-option>
+              <nz-option nzValue="MARDI" nzLabel="MARDI"></nz-option>
+              <nz-option nzValue="MERCREDI" nzLabel="MERCREDI"></nz-option>
+              <nz-option nzValue="JEUDI" nzLabel="JEUDI"></nz-option>
+              <nz-option nzValue="VENDREDI" nzLabel="VENDREDI"></nz-option>
+              <nz-option nzValue="SAMEDI" nzLabel="SAMEDI"></nz-option>
+              <nz-option nzValue="DIMACNHE" nzLabel="DIMACNHE"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Debut</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureDebut" placeholder="Heure Debut" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Fin</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureFin" placeholder="Heure Fin" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Professeur</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="professeur" name="professeur" required>
+              <nz-option *ngFor="let prof of professeur" [nzValue]="prof" [nzLabel]="prof.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item >
+          <nz-form-control>
+            <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+            <button nz-button nzType="primary" [disabled]="formHoraire.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+
+    </nz-modal>
+
+
+  </nz-tab>
+  <nz-tab nzTitle="MARDI">
+    <button nz-button nzType="link" (click)="showModal()"><i nz-icon nzType="plus"></i>Ajouter</button>
+
+    <nz-table  #sortTable
+               [nzData]="horaire"
+               nzSize="middle"
+               nzFooter=""
+               [nzShowPagination]="false"
+               nzBordered
+               nztablelayout="fixed">
+      <thead>
+      <tr>
+        <th style="font-weight: bolder; font-size: x-large">Heure <i nz-icon nzType="calendar"></i> </th>
+        <th style="font-weight: bolder; font-size: x-large">Matiere <i nz-icon nzType="read"></i></th>
+        <th style="font-weight: bolder; font-size: x-large" nzWidth="22%">Professeur <i nz-icon nzType="user"></i></th>
+        <th nzWidth="3%">
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+
+      <tr *ngFor="let data of sortTable.data">
+        <td>{{data?.heureDebut}} -{{data?.heureFin}}</td>
+        <td>{{data?.matiere?.nom}}</td>
+        <td>{{data?.professeur?.nom}} {{data?.professeur?.prenom}}</td>
+        <td>
+          <nz-button-group>
+            <button
+              class="btn"
+              nz-tooltip="Supprimer">
+              <i nz-icon nzType="delete">
+              </i>
+            </button>
+          </nz-button-group>
+        </td>
+      </tr>
+
+      </tbody>
+    </nz-table>
+
+
+    <nz-modal
+      [(nzVisible)]="isVisible"
+      nzOkText="ok"
+      nzFooter="Les champs avec * sont obligatoires"
+      nzCancelText="Annuler"
+      (nzOnOk)="handleOk()"
+      nzWidth="600px"
+      (nzOnCancel)="handleCancel()">
+      <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouveau Cour" nzOrientation="center"></nz-divider>
+
+      <form #formHoraire="ngForm">
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Matiere</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="matiere" required>
+              <nz-option *ngFor="let mat of matiere" [nzValue]="mat" [nzLabel]="mat.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Jour</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="jour" required>
+              <nz-option nzValue="LUNDI" nzLabel="LUNDI"></nz-option>
+              <nz-option nzValue="MARDI" nzLabel="MARDI"></nz-option>
+              <nz-option nzValue="MERCREDI" nzLabel="MERCREDI"></nz-option>
+              <nz-option nzValue="JEUDI" nzLabel="JEUDI"></nz-option>
+              <nz-option nzValue="VENDREDI" nzLabel="VENDREDI"></nz-option>
+              <nz-option nzValue="SAMEDI" nzLabel="SAMEDI"></nz-option>
+              <nz-option nzValue="DIMACNHE" nzLabel="DIMACNHE"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Debut</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureDebut" placeholder="Heure Debut" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Fin</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureFin" placeholder="Heure Fin" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Professeur</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="professeur" name="professeur" required>
+              <nz-option *ngFor="let prof of professeur" [nzValue]="prof" [nzLabel]="prof.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item >
+          <nz-form-control>
+            <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+            <button nz-button nzType="primary" [disabled]="formHoraire.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+
+    </nz-modal>
+
+  </nz-tab>
+  <nz-tab nzTitle="MERCREDI">
+
+    <button nz-button nzType="link" (click)="showModal()"><i nz-icon nzType="plus"></i>Ajouter</button>
+
+    <nz-table  #sortTable
+               [nzData]="horaire"
+               nzSize="middle"
+               nzFooter=""
+               [nzShowPagination]="false"
+               nzBordered
+               nztablelayout="fixed">
+      <thead>
+      <tr>
+        <th style="font-weight: bolder; font-size: x-large">Heure <i nz-icon nzType="calendar"></i> </th>
+        <th style="font-weight: bolder; font-size: x-large">Matiere <i nz-icon nzType="read"></i></th>
+        <th style="font-weight: bolder; font-size: x-large" nzWidth="22%">Professeur <i nz-icon nzType="user"></i></th>
+        <th nzWidth="3%">
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+
+      <tr *ngFor="let data of sortTable.data">
+        <td>{{data?.heureDebut}} -{{data?.heureFin}}</td>
+        <td>{{data?.matiere?.nom}}</td>
+        <td>{{data?.professeur?.nom}} {{data?.professeur?.prenom}}</td>
+        <td>
+          <nz-button-group>
+            <button
+              class="btn"
+              nz-tooltip="Supprimer">
+              <i nz-icon nzType="delete">
+              </i>
+            </button>
+          </nz-button-group>
+        </td>
+      </tr>
+
+      </tbody>
+    </nz-table>
+
+
+    <nz-modal
+      [(nzVisible)]="isVisible"
+      nzOkText="ok"
+      nzFooter="Les champs avec * sont obligatoires"
+      nzCancelText="Annuler"
+      (nzOnOk)="handleOk()"
+      nzWidth="600px"
+      (nzOnCancel)="handleCancel()">
+      <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouveau Cour" nzOrientation="center"></nz-divider>
+
+      <form #formHoraire="ngForm">
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Matiere</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="matiere" required>
+              <nz-option *ngFor="let mat of matiere" [nzValue]="mat" [nzLabel]="mat.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Jour</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="jour" required>
+              <nz-option nzValue="LUNDI" nzLabel="LUNDI"></nz-option>
+              <nz-option nzValue="MARDI" nzLabel="MARDI"></nz-option>
+              <nz-option nzValue="MERCREDI" nzLabel="MERCREDI"></nz-option>
+              <nz-option nzValue="JEUDI" nzLabel="JEUDI"></nz-option>
+              <nz-option nzValue="VENDREDI" nzLabel="VENDREDI"></nz-option>
+              <nz-option nzValue="SAMEDI" nzLabel="SAMEDI"></nz-option>
+              <nz-option nzValue="DIMACNHE" nzLabel="DIMACNHE"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Debut</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureDebut" placeholder="Heure Debut" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Fin</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureFin" placeholder="Heure Fin" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Professeur</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="professeur" name="professeur" required>
+              <nz-option *ngFor="let prof of professeur" [nzValue]="prof" [nzLabel]="prof.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item >
+          <nz-form-control>
+            <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+            <button nz-button nzType="primary" [disabled]="formHoraire.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+
+    </nz-modal>
+
+  </nz-tab>
+  <nz-tab nzTitle="JEUDI">
+    <button nz-button nzType="link" (click)="showModal()"><i nz-icon nzType="plus"></i>Ajouter</button>
+
+    <nz-table  #sortTable
+               [nzData]="horaire"
+               nzSize="middle"
+               nzFooter=""
+               [nzShowPagination]="false"
+               nzBordered
+               nztablelayout="fixed">
+      <thead>
+      <tr>
+        <th style="font-weight: bolder; font-size: x-large">Heure <i nz-icon nzType="calendar"></i> </th>
+        <th style="font-weight: bolder; font-size: x-large">Matiere <i nz-icon nzType="read"></i></th>
+        <th style="font-weight: bolder; font-size: x-large" nzWidth="22%">Professeur <i nz-icon nzType="user"></i></th>
+        <th nzWidth="3%">
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+
+      <tr *ngFor="let data of sortTable.data">
+        <td>{{data?.heureDebut}} -{{data?.heureFin}}</td>
+        <td>{{data?.matiere?.nom}}</td>
+        <td>{{data?.professeur?.nom}} {{data?.professeur?.prenom}}</td>
+        <td>
+          <nz-button-group>
+            <button
+              class="btn"
+              nz-tooltip="Supprimer">
+              <i nz-icon nzType="delete">
+              </i>
+            </button>
+          </nz-button-group>
+        </td>
+      </tr>
+
+      </tbody>
+    </nz-table>
+
+
+    <nz-modal
+      [(nzVisible)]="isVisible"
+      nzOkText="ok"
+      nzFooter="Les champs avec * sont obligatoires"
+      nzCancelText="Annuler"
+      (nzOnOk)="handleOk()"
+      nzWidth="600px"
+      (nzOnCancel)="handleCancel()">
+      <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouveau Cour" nzOrientation="center"></nz-divider>
+
+      <form #formHoraire="ngForm">
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Matiere</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="matiere" required>
+              <nz-option *ngFor="let mat of matiere" [nzValue]="mat" [nzLabel]="mat.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Jour</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="matiere" name="jour" required>
+              <nz-option nzValue="LUNDI" nzLabel="LUNDI"></nz-option>
+              <nz-option nzValue="MARDI" nzLabel="MARDI"></nz-option>
+              <nz-option nzValue="MERCREDI" nzLabel="MERCREDI"></nz-option>
+              <nz-option nzValue="JEUDI" nzLabel="JEUDI"></nz-option>
+              <nz-option nzValue="VENDREDI" nzLabel="VENDREDI"></nz-option>
+              <nz-option nzValue="SAMEDI" nzLabel="SAMEDI"></nz-option>
+              <nz-option nzValue="DIMACNHE" nzLabel="DIMACNHE"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Debut</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureDebut" placeholder="Heure Debut" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Heure Fin</nz-form-label>
+            <nz-input-group>
+              <input nz-input type="text" class="form-control" name="heureFin" placeholder="Heure Fin" ngModel required/>
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-form-label nzRequired>Professeur</nz-form-label>
+            <nz-select  nzPlaceHolder="Selectionner Section" [ngModel]="professeur" name="professeur" required>
+              <nz-option *ngFor="let prof of professeur" [nzValue]="prof" [nzLabel]="prof.nom"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item >
+          <nz-form-control>
+            <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+            <button nz-button nzType="primary" [disabled]="formHoraire.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+
+    </nz-modal>
+
+  </nz-tab>
+  <nz-tab nzTitle="VENDREDI">
+    <button nz-button nzType="link" (click)="showModal()"><i nz-icon nzType="plus"></i>Ajouter</button>
+
+    <nz-table  #sortTable
+               [nzData]="horaire"
+               nzSize="middle"
+               nzFooter=""
+               [nzShowPagination]="false"
+               nzBordered
+               nztablelayout="fixed">
+      <thead>
+      <tr>
+        <th style="font-weight: bolder; font-size: x-large">Heure <i nz-icon nzType="calendar"></i> </th>
+        <th style="font-weight: bolder; font-size: x-large">Matiere <i nz-icon nzType="read"></i></th>
+        <th style="font-weight: bolder; font-size: x-large" nzWidth="22%">Professeur <i nz-icon nzType="user"></i></th>
+        <th nzWidth="3%">
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+
+      <tr *ngFor="let data of sortTable.data">
+        <td>{{data?.heureDebut}} -{{data?.heureFin}}</td>
+        <td>{{data?.matiere?.nom}}</td>
+        <td>{{data?.professeur?.nom}} {{data?.professeur?.prenom}}</td>
+        <td>
+          <nz-button-group>
+            <button
+              class="btn"
+              nz-tooltip="Supprimer">
+              <i nz-icon nzType="delete">
+              </i>
+            </button>
+          </nz-button-group>
+        </td>
+      </tr>
+
+      </tbody>
+    </nz-table>
+
+  </nz-tab>
+</nz-tabset>
+
+
+
+
+-->

@@ -1,0 +1,73 @@
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Paiement detail"></nz-divider>
+
+<button nz-button nzType="primary"><i nz-icon nzType="plus"></i>{{'BUTTONNOUVEAU.TITLE' | translate}}</button>
+<button nz-button nzType="primary"><i nz-icon nzType="reload"></i>{{'BUTTONREFRESH.TITLE' | translate}}</button>
+
+
+
+
+<nz-table #fixedTable
+          [nzData]="paiementDetails"
+          nzSize="middle"
+          nzBordered
+          nzPageSize="5"
+          nzFooter="{{countNumber}} Paiements"
+          nztablelayout="fixed">
+
+
+  <!--Header Table-->
+  <thead>
+  <tr>
+    <!--<th nzWidth="7%">Code</th>-->
+    <th>Balance</th>
+    <th>Montant A Verser</th>
+    <th>Versement</th>
+    <th>Versement Total</th>
+    <th>Description</th>
+    <th>Statut</th>
+    <th nzWidth="14%">Action</th>
+  </tr>
+  </thead>
+
+
+  <!--Body Table-->
+  <tbody>
+  <tr *ngFor="let data of fixedTable.data">
+  <!--  <td [title]="data?.code" style="font-weight: bold">{{data?.code}}</td>-->
+    <td [title]="data?.nomEleve">{{data?.nomEleve.toUpperCase()}} {{data?.prenomEleve}}</td>
+    <td [title]="data?.nomClasse">{{data?.nomClasse}}</td>
+    <td [title]="data?.anneeAcademique">{{data?.anneeAcademique}}</td>
+    <td [title]="data?.aVerserTotal">{{data?.aVerserTotal + 'HTG'}}</td>
+    <td [title]="data?.versementTotal">{{data?.versementTotal + 'HTG'}}</td>
+    <td [title]="data?.balance">{{data?.balance + 'HTG'}}</td>
+    <td [title]="data?.statutPaiement">{{data?.statutPaiement}}</td>
+    <td>
+      <nz-button-group>
+
+        <button
+          class="btn ant-btn-primary"
+          nzType="primary"
+          nz-tooltip="Modifier">
+          <i nz-icon nzType="edit"></i>
+        </button>
+        <button
+          class="btn ant-btn-primary"
+          nzType="primary"
+          nz-tooltip="Voir">
+          <i nz-icon nzType="eye"></i>
+        </button>
+
+        <button
+          class="btn ant-btn-primary"
+          nzType="primary"
+          nz-tooltip="Nouveau Paiement">
+          <i nz-icon nzType="dollar"></i>
+        </button>
+
+      </nz-button-group>
+    </td>
+  </tr>
+  </tbody>
+
+</nz-table>

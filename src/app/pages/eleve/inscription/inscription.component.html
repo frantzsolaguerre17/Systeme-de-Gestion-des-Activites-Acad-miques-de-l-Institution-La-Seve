@@ -1,0 +1,227 @@
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="center" nzText="Nouvelle Inscription"></nz-divider>
+
+
+<form [formGroup]="eleveFormGroup" (ngSubmit)="onFormSubmit()">
+
+<aw-wizard>
+
+  <!-- STEP 1-->
+  <aw-wizard-step stepTitle="Étape 1">
+
+   <!-- <div class="centered-content">
+      <div>
+-->
+
+     <!-- <div nz-row [nzGutter]="12">
+
+        <div nz-col nzSpan="3">
+
+        <nz-form-item>
+      <div class="form-group col-md-2 imageData">
+        <label class="form-control-label">Image</label>
+        <input #image class="form-control " name="image" type="file" accept="image/*"
+               (change)="handleFilesSelect($event)">
+      </div>
+
+      <div  class="form-group col-md-2" (click)="image.click()">
+        <nz-form-label nzRequired>Photo</nz-form-label>
+        <img style="width: 118px; height: 100px; border-radius: 7px" [src]="base64TextString">
+        <button nz-button style="margin-top: 3px" type="button"  class="ant-btn-primary"> {{base64TextString === defaultImage ? 'Choisir image' : 'Image Choisie'}}</button>
+      </div>
+    </nz-form-item>
+        </div>-->
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Nom</nz-form-label>
+              <nz-input-group>
+                <input nz-input type="text" class="form-control" formControlName="nom" name="nom" placeholder="Nom" ngModel required/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <nz-form-label nzRequired>Prenom</nz-form-label>
+              <nz-input-group>
+                <input nz-input type="text" class="form-control" formControlName="prenom" name="prenom" placeholder="Prenom" ngModel required/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Sexe</nz-form-label>
+        <nz-select  nzPlaceHolder="Sexe" name="sexe" formControlName="sexe" ngModel required>
+          <nz-option nzValue="MASCULIN" nzLabel="Masculin"></nz-option>
+          <nz-option nzValue="FEMININ" nzLabel="Feminin"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Adresse</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" formControlName="adresse" name="adresse" placeholder="Adresse" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <div class="btn-group">
+
+      <button style="border-color: #546E7A" nz-button nzType="default" type="button" class="btn btn-secondary" (click)="onSwitchListInscription()"><i nz-icon nzType="close"></i>Annuler</button>
+
+      <button nz-button nzType="primary" awNextStep type="button" class="btn btn-secondary"  [disabled]="!eleveFormGroup.controls['nom'] || !eleveFormGroup.controls['nom'].valid
+                                                             || !eleveFormGroup.controls['prenom'] || !eleveFormGroup.controls['prenom'].valid
+                                                             || !eleveFormGroup.controls['sexe'] || !eleveFormGroup.controls['sexe'].valid
+                                                             ||!eleveFormGroup.controls['adresse'] || !eleveFormGroup.controls['adresse'].valid">Suivant <i nz-icon nzType="right"></i></button>
+
+              </div>
+      <!--   </div>
+    </div>-->
+
+
+  </aw-wizard-step>
+
+
+  <!-- STEP 2-->
+  <aw-wizard-step awOptionalStep stepTitle="Étape 2">
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Date de Naissance</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="date" class="form-control" formControlName="dateNaissance" name="dateNaissance" placeholder="Date de Naissance" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Lieu de Naissance</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" formControlName="lieuNaissance" name="lieuNaissance" placeholder="Lieu de Naissance" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Personne Responsable</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" formControlName="personneResponsable" name="personneResponsable" placeholder="Personne Responsable" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Telephone Personne Responsable</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" formControlName="tlfPersonneResp" name="tlfPersonneResp" placeholder="Telephone Personne Responsable" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <div class="btn-group">
+
+      <button nz-button nzType="primary" type="button" class="btn btn-secondary" awPreviousStep><i nz-icon nzType="left"></i>Précédent</button>
+
+      <button nz-button nzType="primary" awNextStep type="button" class="btn btn-secondary"  [disabled]="!eleveFormGroup.controls['dateNaissance'] || !eleveFormGroup.controls['dateNaissance'].valid
+                                                             || !eleveFormGroup.controls['lieuNaissance'] || !eleveFormGroup.controls['lieuNaissance'].valid
+                                                             || !eleveFormGroup.controls['personneResponsable'] || !eleveFormGroup.controls['personneResponsable'].valid
+                                                             ||!eleveFormGroup.controls['tlfPersonneResp'] || !eleveFormGroup.controls['tlfPersonneResp'].valid">Suivant <i nz-icon nzType="right"></i></button>
+
+    </div>
+
+
+  </aw-wizard-step>
+
+
+  <!-- STEP 3-->
+  <aw-wizard-step stepTitle="Étape 3">
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Etablissement Precedent</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" formControlName="etablissementPrecedent" name="etablissementPrecedent" placeholder="Etablissement Precedent" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Classe</nz-form-label>
+        <nz-select  nzPlaceHolder="Classe" formControlName="classe" name="classe" ngModel required>
+          <nz-option *ngFor="let cls of classes" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Modalite Paiement</nz-form-label>
+        <nz-select  nzPlaceHolder="Modalite Paiement" formControlName="parametrePaiement" name="parametrePaiement" ngModel required>
+          <nz-option *ngFor="let paramP of parametrepaiements" [nzValue]="paramP" [nzLabel]="paramP.description + ' - ' + paramP.classe.nom + ' - ' + paramP.anneeacademique.description"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Annee Academique</nz-form-label>
+        <nz-select  nzPlaceHolder="Annee Academique" formControlName="anneeAcademique" name="anneeAcademique" ngModel required>
+          <nz-option *ngFor="let annAc of anneeAcademiques" [nzValue]="annAc" [nzLabel]="annAc.description"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+
+
+    <button nz-button nzType="primary" type="button" class="btn btn-secondary" awPreviousStep><i nz-icon nzType="left"></i>Précédent</button>
+    <button nz-button nzType="primary" type="submit" class="btn btn-secondary" [nzLoading]="isSpinning"><i nz-icon nzType="save"></i> Sauvegarder</button>
+
+  </aw-wizard-step>
+
+
+
+ <!--  STEP 3
+  <aw-wizard-step stepTitle="Étape 4">
+
+
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Copie Acte de Naissance</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="file" class="form-control" name="prenom" placeholder="Copie Acte de Naissance" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Copie Bulletin Ancien Ecole</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="file" class="form-control" name="prenom" placeholder="Copie bulletin ancien ecole" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <button style="background-color: #546E7A; color: white" nz-button nzType="default" awPreviousStep><i nz-icon nzType="left"></i>Précédent</button>
+    <button nz-button nzType="primary"><i nz-icon nzType="save"></i> Sauvegarder</button>
+
+  </aw-wizard-step>-->
+</aw-wizard>
+
+</form>

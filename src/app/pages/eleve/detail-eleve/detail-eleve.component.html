@@ -1,0 +1,155 @@
+
+<button nz-button nzType="default" (click)="onSwitchListInscription()"> <i nz-icon nzType="arrow-left"> </i> Retour </button>
+
+<nz-tabset>
+  <nz-tab nzTitle="Detail Information Eleve">
+
+    <nz-divider style="color: #546E7A; font-weight: bold; font-size: 22px" nzType="horizontal" nzOrientation="center" nzText="Détail Information Eleve"></nz-divider>
+
+
+    <div class="row">
+      <div class="col-md-5">
+        <br>
+        <!--<div class="row">
+          <img class="img-profile img-thumbnail" [src]="imgEtudiant" alt="...">
+        </div>-->
+        <div class="row">
+          <span class="login-info col-md-12" style="font-size: large"> Code : {{ eleveParAnn?.eleve?.code}}</span>
+          <span class="name-info col-md-12" style="font-size: large">Nom : {{eleveParAnn?.eleve?.nom}}</span>
+          <span class="name-info col-md-12" style="font-size: large">Prenom : {{eleveParAnn?.eleve?.prenom}}</span>
+          <span class="login-info col-md-12" style="font-size: large">Sexe : {{eleveParAnn?.eleve?.sexe | titlecase}}</span>
+          <br><br>
+          <br><br>
+          <br><br>
+
+          <span class="name-info col-md-12" style="font-weight: bolder; font-size: large">Inscription</span>
+          <br>
+          <span class="login-info col-md-12" style="font-size: large">Date: {{eleveParAnn?.eleve?.createdDate | date :'dd/MM/yyyy HH:mm:ss'}}</span>
+          <span class="login-info col-md-12" style="font-size: large">Par : {{eleveParAnn?.eleve?.createdBy}}</span>
+          <span class="login-info col-md-12" style="font-size: large">Frais d'inscription : {{eleveParAnn?.eleve?.fraisInscription + ' ' + 'HTG'}} </span>
+          <br><br>
+          <br><br>
+          <br><br>
+
+          <span class="name-info col-md-12" style="font-weight: bolder; font-size: large">Derniere modification</span>
+          <br>
+          <span class="login-info col-md-12" style="font-size: large">Date: {{eleveParAnn?.eleve?.lastModifiedDate | date :'dd/MM/yyyy HH:mm:ss'}}</span>
+          <span class="login-info col-md-12" style="font-size: large">Par : {{eleveParAnn?.eleve?.lastModifiedBy}}</span>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <br>
+        <div class="row">
+          <span class="name-info col-md-12" style="font-weight: bolder; font-size: large">Naissance</span>
+          <br>
+          <span class="login-info col-md-12" style="font-size: large">Lieu: {{eleveParAnn?.eleve?.lieuNaissance}}</span>
+          <span class="login-info col-md-12" style="font-size: large">Date: {{eleveParAnn?.eleve?.dateNaissance | date :'dd/MM/yyyy'}}</span>
+          <br><br>
+          <br><br>
+          <br><br>
+
+          <nz-spin nzTip="Chargement..." nzSimple [nzSpinning]="isSpinning" [nzSize]="'large'"></nz-spin>
+
+
+          <span class="name-info col-md-12" style="font-weight: bolder; font-size: large">Contact</span>
+          <br>
+          <span class="login-info col-md-12" style="font-size: large">Adresse: {{eleveParAnn?.eleve?.adresse}}</span>
+          <span class="login-info col-md-12" style="font-size: large">Telephone: {{eleveParAnn?.eleve?.numerotlf}}</span>
+
+          <br><br>
+          <br><br>
+
+
+          <span class="name-info col-md-12" style="font-weight: bolder; font-size: large">Personne de contact</span>
+          <br>
+          <span class="login-info col-md-12" style="font-size: large">{{eleveParAnn?.eleve?.personneResponsable}}</span>
+          <span class="login-info col-md-12" style="font-size: large">{{eleveParAnn?.eleve?.tlfPersonneResp}}</span>
+          <br><br>
+
+
+
+        </div>
+      </div>
+
+
+
+      <div class="col-md-3">
+        <br>
+        <div class="row">
+          <span class="name-info col-md-12" style="font-weight: bolder; font-size: large">Modalite paiement</span>
+          <br>
+          <span class="login-info col-md-12" style="font-size: large">{{eleveParAnn?.eleve?.parametrePaiement?.description | titlecase}}</span>
+          <span class="login-info col-md-12" style="font-size: large">{{eleveParAnn?.eleve?.parametrePaiement?.aVerser + ' ' + 'HTG'}} /Annee</span>
+          <br><br>
+          <br><br>
+          <br><br>
+
+
+          <span class="name-info col-md-12" style="font-weight: bolder; font-size: large">Information Scolaire</span>
+          <br>
+          <span class="login-info col-md-12" style="font-size: large">{{'Annee Academique :' + ' ' + eleveParAnn?.anneeAcademique?.description}}</span>
+          <span class="login-info col-md-12" style="font-size: large">{{'Classe :' + ' ' + eleveParAnn?.classe?.nom}}</span>
+
+          <span class="login-info col-md-12" style="font-size: large">{{'Etablissement precedent :' + ' ' + eleveParAnn?.eleve?.etablissementPrecedent}}</span>
+
+          <br><br>
+          <br><br>
+        </div>
+      </div>
+
+
+
+
+
+      <!--<div class="col-md-3">
+        lalal
+        <br>
+        <div  *ngFor="let et of eleveParAnneeAcademiques">
+          &lt;!&ndash; row &ndash;&gt;
+          <div class="row">
+            <div class="col-md-12">
+              <ul class="timeline">
+                <li class="time-label"><span class="bg-red">{{et?.anneeAcademique?.description}} </span> </li>
+                <li>
+                  <i class="fa fa-calendar bg-blue"></i>
+                  <div class="timeline-item">
+                    <span class="time"><i class="fa fa-clock-o"></i></span>
+                    <h3 class="timeline-header"> {{et?.classe?.nom | uppercase }}</h3>
+                    <div class="timeline-body">
+                      <table class="table table-sm col-md-12">
+                        <thead>
+                        ksossosks
+                        <tr>
+                          <th>Niveau </th>
+                          <th>Vacation</th>
+                          <th>Session</th>
+                          <th>Prommotion</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>{{et?.classe?.nom}}</td>
+                          <td>{{et?.promotion?.decription}}</td>
+                        </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+       opsosps
+    </div>
+    </div>-->
+    </div>
+  </nz-tab>
+ <!--<nz-tab nzTitle="Bulletin">
+    Content of Tab Pane 2
+  </nz-tab> -->
+ <!-- <nz-tab nzTitle="Tab 3">
+    Content of Tab Pane 3
+  </nz-tab>-->
+</nz-tabset>

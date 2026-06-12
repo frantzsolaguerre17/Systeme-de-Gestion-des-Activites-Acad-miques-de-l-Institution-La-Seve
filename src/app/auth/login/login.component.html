@@ -1,0 +1,42 @@
+<form style="background-color: #546E7A" nz-form #formLogin="ngForm"  class="login-form" (ngSubmit)="onLogin(formLogin)">
+
+
+
+  <img style="width: 100px; height: 100px" src="/assets/img_ils.png">
+  <label style="color: white" id="lbl">Institut la Sève</label>
+
+
+  <nz-form-item>
+    <nz-form-control >
+      <nz-input-group nzPrefixIcon="user">
+        <input type="text" nz-input ngModel name="username" placeholder="Nom d'utilisateur" #username required="">
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <nz-form-item>
+    <nz-form-control >
+      <nz-input-group [nzSuffix]="suffixTemplate" nzPrefixIcon="lock">
+        <input [type]="passwordVisible ? 'text' : 'password'" nz-input ngModel name="password" placeholder="Mot de passe" #password required="">
+      </nz-input-group>
+      <ng-template #suffixTemplate>
+        <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="passwordVisible = !passwordVisible"></i>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <nz-form-item>
+    <nz-form-control>
+      <label nz-checkbox ngModel name="remember">
+        <span style="color: white">Souviens-toi de moi</span>
+      </label>
+      <a style="color: white" class="login-form-forgot" class="login-form-forgot">Mot de passe oublié</a>
+      <button style="background: #03A9F4" type="submit" nz-button class="login-form-button" [nzType]="'primary'" [disabled]="!formLogin.valid" [nzLoading]="isLoading" >Connectez</button>
+      Ou
+      <a style="color: white">s'inscrire maintenant!</a>
+    </nz-form-control>
+  </nz-form-item>
+
+</form>

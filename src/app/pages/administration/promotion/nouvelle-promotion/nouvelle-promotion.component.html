@@ -1,0 +1,49 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Nouvelle Promotion"></nz-divider>
+
+
+<form #formPromotion="ngForm" *ngIf="authService.isAdmin()"  (ngSubmit)="onSave(formPromotion)">
+
+  <!--<nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Id</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" name="decription" placeholder="Description" [ngModel]="promotion.decription" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>-->
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Description</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" name="decription" placeholder="Description" [ngModel]="promotion.decription" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Annee Academique Debut</nz-form-label>
+      <nz-select nzPlaceHolder="Selectionner Annee Academique" [ngModel]="promotion.anneeAcademiqueDebut" name="anneeAcademiqueDebut">
+        <nz-option *ngFor="let ann of anneeAcademiques" [nzValue]="ann" [nzLabel]="ann.description"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Annee Academique Fin</nz-form-label>
+      <nz-select nzPlaceHolder="Selectionner Annee Academique" [ngModel]="promotion.anneeAcademiqueFin" name="anneeAcademiqueFin">
+        <nz-option *ngFor="let ann of anneeAcademiques" [nzValue]="ann" [nzLabel]="ann.description"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item >
+    <nz-form-control>
+      <button nz-button nzType="default" (click)="onListPromotion()"><i nz-icon nzType="close"></i>Annuler</button>
+
+      <button nz-button nzType="primary" [disabled]="formPromotion.invalid"><i nz-icon nzType="save"></i>Sauvegarder</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

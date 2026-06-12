@@ -1,0 +1,66 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Liste Section"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="onNewSection()"><i nz-icon nzType="plus"></i>Nouveau</button>
+<button nz-button nzType="primary" (click)="loadAllSection()" [nzLoading]="isSpinning"><i nz-icon nzType="reload"></i>Rafraichir</button>
+
+
+<nz-table #nzTable [nzData]="section"
+          nzTableLayout="fixed"
+          nzBordered
+          [nzLoading]="isSpinning"
+          nzFooter="{{countNumber}}  Section"
+          nzSize="middle"
+          nzPageSize="5">
+  <thead>
+  <tr>
+    <th>Créé par | Date Création</th>
+    <th>Modifié par | Date Modification</th>
+    <th nzCustomFilter>
+      Nom
+      <nz-filter-trigger [(nzVisible)]="visible" [nzActive]="searchValue.length > 0" [nzDropdownMenu]="menu">
+        <i nz-icon nzType="search"></i>
+      </nz-filter-trigger>
+    </th>
+
+    <th nzWidth="7%">Action</th>
+
+
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let data of nzTable.data">
+    <td>{{data.createdBy}} | {{data.createdDate | date}}</td>
+    <td>{{data?.lastModifiedBy}} | {{data.lastModifiedDate | date}}</td>
+    <td>{{ data.nom }}</td>
+
+    <td>
+      <nz-button-group>
+        <button
+          class="btn ant-btn-primary"
+          nz-tooltip="Modifier"
+          (click)="onUpdateSection(data)">
+          <i nz-icon nzType="edit">
+          </i>
+        </button>
+      </nz-button-group>
+    </td>
+  </tr>
+  </tbody>
+</nz-table>
+
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown">
+    <div class="search-box">
+      <input type="text" nz-input placeholder="Recherche de nom" [(ngModel)]="searchValue" />
+      <button nz-button nzSize="small" nzType="primary" (click)="search()" class="search-button">
+        Recherche
+      </button>
+      <button nz-button nzSize="small" (click)="reset()">Réinitialiser</button>
+    </div>
+  </div>
+</nz-dropdown-menu>
+
+
+

@@ -1,0 +1,215 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="{{'TITLELISTTABLE.TITLEPARAMETER' | translate}}"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="showModal()"><i nz-icon nzType="plus"></i>{{'BUTTONNOUVEAU.TITLE' | translate}}</button>
+<button nz-button nzType="primary" (click)="loadAllParametrePaiement()" [nzLoading]="isSpinning"><i nz-icon nzType="reload"></i>{{'BUTTONREFRESH.TITLE' | translate}}</button>
+
+
+<form class="form-inline" #formSearch="ngForm">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="8">
+        <input type="text" nz-input placeholder="Rechercher Par Classe" ngModel name="prenom"/>
+      </div>
+
+      <div nz-col [nzSpan]="8">
+        <input type="text" nz-input placeholder="Rechercher Par Annee Academique" ngModel name="tlf"/>
+      </div>
+
+      <div nz-col [nzSpan]="5">
+        <nz-select nzPlaceHolder="Rechercher Par Description" ngModel name="niveau">
+          <nz-option></nz-option>
+
+        </nz-select>
+      </div>
+
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i> Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+  <div class="col">
+  </div>
+</form>
+
+<nz-table  #sortTable
+           [nzData]="parametrePaiement"
+           [nzLoading]="isSpinning"
+           nzFooter="{{countNumber}}  Paramètre Paiements"
+           nzSize="middle"
+           nzPageSize="4"
+           nzBordered
+           nztablelayout="fixed">
+  <thead>
+  <tr>
+    <th nzCustomFilter>
+      Classe
+      <nz-filter-trigger [(nzVisible)]="visible" [nzActive]="searchValue.length > 0" [nzDropdownMenu]="menu">
+        <i nz-icon nzType="search"></i>
+      </nz-filter-trigger>
+    </th>
+    <th>Annee Academique</th>
+    <th>Description</th>
+    <th>Frais Inscription</th>
+    <th>Frais Admission</th>
+    <th>Versement 1</th>
+    <th>Versement 2</th>
+    <th>Versement 3</th>
+    <th>A verser</th>
+    <th>Action</th>
+  </tr>
+  </thead>
+  <tbody>
+
+
+  <tr *ngFor="let data of sortTable.data">
+    <td>{{data.classe?.nom}}</td>
+    <td>{{data.anneeacademique?.description}}</td>
+    <td>{{data.description}}</td>
+    <td>{{data.fraisInscription +'HTG'}}</td>
+    <td>{{data?.fraisAdmission +'HTG'}}</td>
+    <td>{{data?.versement1 +'HTG'}}</td>
+    <td>{{data?.versement2 +'HTG'}}</td>
+    <td>{{data?.versement3 +'HTG'}}</td>
+    <td>{{+data?.aVerser +'HTG'}}</td>
+    <td>
+      <nz-button-group>
+
+        <button
+          class="btn ant-btn-primary"
+          nz-tooltip="Modifier"
+          (click)="onUpdateParametrePaiement(data)">
+          <i nz-icon nzType="edit">
+          </i>
+        </button>
+
+      </nz-button-group>
+    </td>
+  </tr>
+
+  </tbody>
+</nz-table>
+
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown">
+    <div class="search-box">
+      <input type="text" nz-input placeholder="Recherche de nom" [(ngModel)]="searchValue" />
+      <button nz-button nzSize="small" nzType="primary" class="search-button">
+        Recherche
+      </button>
+      <button nz-button nzSize="small" (click)="reset()">Réinitialiser</button>
+    </div>
+  </div>
+</nz-dropdown-menu>
+
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzOkText="ok"
+  nzFooter="Les champs avec * sont obligatoires"
+  nzCancelText="Annuler"
+  (nzOnOk)="handleOk()"
+  nzWidth="850px"
+  (nzOnCancel)="handleCancel()">
+  <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouveau Paramètre Paiement" nzOrientation="center"></nz-divider>
+
+  <form [formGroup]="procFormGroup" (ngSubmit)="saveParametreP()">
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Classe</nz-form-label>
+        <nz-select nzPlaceHolder="Selectionner Classe" formControlName="classe" [ngModel]="classes" name="classe">
+          <nz-option *ngFor="let cls of classes" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Annee Academique</nz-form-label>
+        <nz-select nzPlaceHolder="Selectionner Annee Academique" formControlName="anneeacademique" [ngModel]="anneeAcademiques" name="anneeacademique">
+          <nz-option *ngFor="let ann of anneeAcademiques" [nzValue]="ann" [nzLabel]="ann.description"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Description</nz-form-label>
+        <nz-select  nzPlaceHolder="Selectionner Description" formControlName="description" name="description"  [(ngModel)]="optionValue" ngModel required>
+          <nz-option nzValue="REGULIER" nzLabel="Regulier"></nz-option>
+          <nz-option nzValue="DEMI_BOURSE" nzLabel="Demi Bourse"></nz-option>
+          <nz-option nzValue="BOURSE" nzLabel="Bourse"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Frais Inscription</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="number" class="form-control" formControlName="fraisInscription" name="fraisInscription" placeholder="Frais Inscription en HTG" ngModel required />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Frais Admission</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="number" class="form-control" formControlName="fraisAdmission" name="fraisAdmission" placeholder="Frais Admission en HTG" ngModel required />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+      <nz-form-control>
+        <nz-form-label nzRequired>Versement 1</nz-form-label>
+        <nz-input-group>
+          <input [(ngModel)]="pp.versement1" nz-input type="number" class="form-control" formControlName="versement1" name="versement1" placeholder="Versement 1 en HTG" ngModel required />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+      <nz-form-control>
+        <nz-form-label nzRequired>Versement 2</nz-form-label>
+        <nz-input-group>
+          <input [(ngModel)]="pp.versement2" nz-input type="number" class="form-control" formControlName="versement2" name="versement2" placeholder="Versement 2 en HTG" ngModel required />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+      <nz-form-control>
+        <nz-form-label nzRequired>Versement 3</nz-form-label>
+        <nz-input-group>
+          <input [(ngModel)]="pp.versement3" nz-input type="number" class="form-control" formControlName="versement3" name="versement3" placeholder="Versement 3 en HTG" ngModel required />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item *ngIf="optionValue == 'REGULIER' || optionValue == 'DEMI_BOURSE'">
+      <nz-form-control>
+        <nz-form-label nzRequired>A Verser</nz-form-label>
+        <nz-input-group>
+          <input readonly [ngModel]="calculateTotalAmount()" nz-input type="number" class="form-control" formControlName="aVerser" name="aVerser" placeholder="A Verser en HTG" ngModel required (ngModelChange)="calculateTotalAmount()"/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item >
+      <nz-form-control>
+        <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button nz-button nzType="primary" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+
+</nz-modal>

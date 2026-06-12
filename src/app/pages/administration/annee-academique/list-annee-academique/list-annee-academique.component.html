@@ -1,0 +1,142 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="{{'TITLELISTTABLE.TITLEACADEMICYEAR' | translate}}"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="onNewAnneeAcademique()"><i nz-icon nzType="plus"></i>{{'BUTTONNOUVEAU.TITLE' | translate}}</button>
+<button nz-button nzType="primary" [nzLoading]="isSpinning" (click)="onLoad()"><i nz-icon nzType="reload"></i>{{'BUTTONREFRESH.TITLE' | translate}}</button>
+
+
+<form class="form-inline" #formSearch="ngForm" (ngSubmit)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="17">
+        <input type="text" nz-input placeholder="Rechercher par description" ngModel name="description"/>
+      </div>
+
+      <div nz-col [nzSpan]="4">
+        <nz-select nzPlaceHolder="Rechercher Par Statut" ngModel name="statut">
+          <nz-option> </nz-option>
+          <nz-option nzValue="COURANT" nzLabel="Courant"></nz-option>
+          <nz-option nzValue="INACTIF" nzLabel="Inactif"></nz-option>
+        </nz-select>
+      </div>
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i>{{'BUTTONSEARCH.SEARCH_BTN' | translate}}</button>
+
+    </div> 
+  </nz-input-group>
+</form>
+
+
+<!--<div style="background: #ECEFF1;padding:30px;"> -->
+
+
+<nz-table #nzTable [nzData]="anneeAcademiques"
+          nzTableLayout="fixed"
+          nzBordered
+          nzFooter="."
+          [nzLoading]="isSpinning"
+          nzSize="middle"
+          nzPageSize="5">
+  <thead>
+
+  <tr>
+    <th>Créé par | Date Création</th>
+    <th>Modifié par | Date Modification</th>
+    <th>Description</th>
+    <th> <i nz-icon nzType="question-circle" nz-tooltip="{{'STATUT_TOOLTIP_TABLE.TOOLTIP_STATUT_TABLE' | translate}}"> </i> Statut</th>
+    <th nzWidth="7%">Action</th>
+  </tr>
+
+  </thead>
+  <tbody>
+  <tr *ngFor="let data of nzTable.data">
+    <td>{{data?.createdBy}} | {{data.createdDate | date}}</td>
+    <td>{{data?.lastModifiedBy}} | {{data.lastModifiedDate | date}}</td>
+    <td>{{ data?.description }}</td>
+
+    <td>
+    <nz-button-group>
+      <button title="{{'BTN_STATUT.STATUT_BTN' | translate}}" (click)="onChangeStatus(data)" class="btn btn-sm"
+              [class.btn-danger]="data.statut == 'INACTIF'"
+              [class.btn-success]="data.statut">{{data.statut == 'COURANT' ? 'Active' : 'Écoulée'}}</button>
+    </nz-button-group>
+
+    </td>
+    <td>
+      <nz-button-group>
+
+        <button
+          class="btn ant-btn-primary"
+          nz-tooltip="{{'TOOLTIP_BUTTON_MODIFIER.BTN_UPDATE' | translate}}"
+          (click)="onUpdateAnneeAcademique(data)">
+          <i nz-icon nzType="edit">
+          </i>
+        </button>
+      </nz-button-group>
+
+      <!--<button
+        nz-tooltip="Changer Statut"
+        class="btn ant-btn-primary"
+        (click)="onChangeStatus(data)"
+        [class.fa-toggle-on]="'COURANT' == data.statut" [class.fa-toggle-off]="'INACTIF' == data.statut">
+        <i nz-icon nzType="swap">
+      </i></button>-->
+
+     <!-- <nz-button-group>
+        <button (click)="onChangeStatus(data)" class="btn btn-mini"
+                [class.btn-danger]="data.statut == 'INACTIF'"
+                [class.btn-success]="data.statut">{{data.statut == 'COURANT' ? 'ACTIF' : 'INACTIF'}}</button>
+      </nz-button-group>-->
+
+
+    </td>
+  </tr>
+  </tbody>
+</nz-table>
+
+<!--</div>-->
+
+
+<!--<div class="card mb-3">
+&lt;!&ndash;
+  <div class="card-header">{{ 'Liste des annee academique' | translate }}</div>
+&ndash;&gt;
+  <div style="margin-top: 5px; margin-left: 20px;">
+    &lt;!&ndash; search&ndash;&gt;
+  </div>
+
+  <div class="card-body table-responsive">
+    <table class="table table-sm table-bordered table-striped">
+      <thead>
+      <tr>
+        <th>Créé par | Date Création</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let ann of anneeAcademiques;" [ngClass]="{'current-row': ann.statut == 'COURANT'}">
+        <td>{{ann.createdDate | date: 'yyyy-MM-dd HH:mm'}}</td>
+        <td>{{ann.description}}</td>
+        <td>{{ann.statut}}</td>
+          <td>
+            <i class="fa fa-toggle-on" aria-hidden="true"></i>
+&lt;!&ndash;
+              <button title="Change status" class="btn-simple fa fa-toggle-on" (click)="onChangeStatus(ann)" [class.fa-toggle-on]="'COURANT' == ann.statut" [class.fa-toggle-off]="'INACTIVE' == ann.statut"></button>
+&ndash;&gt;
+           &lt;!&ndash;<button class="btn btn-primary btn-sm margin-for-btn-action" title="Modifier"><i class="fa fa-edit"></i></button>
+            <button class="btn btn-danger btn-sm" title="Supprimer"><i class="fa fa-trash-o"></i></button> &ndash;&gt;
+          </td>
+      </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+</div>-->
+
+
+
+

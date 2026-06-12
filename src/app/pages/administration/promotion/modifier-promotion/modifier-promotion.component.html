@@ -1,0 +1,49 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Modifier Promotion"></nz-divider>
+
+<form #formPromotion="ngForm" (ngSubmit)="onSubmitUpdatePromotion(formPromotion)">
+
+  <nz-form-item>
+    <input class="form-control" type="hidden" [ngModel]="promotion?.id" name="id" required>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Description</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" name="decription" placeholder="Nom" [ngModel]="promotion?.decription" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Annee Academique Debut</nz-form-label>
+      <nz-select [compareWith]="compareWithEntity" nzPlaceHolder="Selectionner Annee Academique Debut" [ngModel]="promotion?.anneeAcademiqueDebut" name="anneeAcademiqueDebut">
+        <nz-option *ngFor="let ann of anneeAcademiques" [nzValue]="ann" [nzLabel]="ann.description"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Annee Academique Fin</nz-form-label>
+      <nz-select [compareWith]="compareWithEntity" nzPlaceHolder="Selectionner Annee Academique Fin" [ngModel]="promotion?.anneeAcademiqueFin" name="anneeAcademiqueFin">
+        <nz-option *ngFor="let ann of anneeAcademiques" [nzValue]="ann" [nzLabel]="ann.description"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <nz-form-item >
+    <nz-form-control>
+      <nz-form-control>
+        <button style="border-color: #546E7A; color: #546E7A" nz-button nzType="default" (click)="onSwitchToListPromotion()"><i nz-icon nzType="close"></i>Annuler</button>
+        <button style="background-color: #546E7A; border-color: #546E7A" nz-button nzType="primary" [disabled]="formPromotion.invalid" [nzLoading]="isSpinning"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+
+      <!--<button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+      <button nz-button nzType="primary" [disabled]="formMatiere.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>-->
+    </nz-form-control>
+  </nz-form-item>
+</form>

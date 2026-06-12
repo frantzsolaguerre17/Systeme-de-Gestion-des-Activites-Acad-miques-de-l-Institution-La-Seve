@@ -1,0 +1,150 @@
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="{{'TITLELISTTABLE.TITLESUBJECT' | translate}}"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="showModal()"><i nz-icon nzType="plus"></i>{{'BUTTONNOUVEAU.TITLE' | translate}}</button>
+<button nz-button nzType="primary" (click)="loadAllMatiere()" [nzLoading]="isSpinning"><i nz-icon nzType="reload"></i>{{'BUTTONREFRESH.TITLE' | translate}}</button>
+
+
+<form class="form-inline" #formSearch="ngForm" (ngSubmit)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="7">
+        <input type="text" nz-input placeholder="Rechercher Par Code"  ngModel name="code"/>
+      </div>
+
+      <div nz-col [nzSpan]="7">
+        <input type="text" nz-input placeholder="Rechercher Par Nom" ngModel name="nom"/>
+      </div>
+
+      <div nz-col [nzSpan]="7">
+        <input type="text" nz-input placeholder="Rechercher Par Maximum" ngModel name="maximum"/>
+      </div>
+
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i>Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+  <div class="col">
+  </div>
+</form>
+
+
+<nz-table #filterTable
+          [nzData]="matieres"
+          nzTableLayout="fixed"
+          [nzLoading]="isSpinning"
+          nzFooter="{{countNumber}}  {{'TABLENOMBREDONNEES.NOMBREDONNEES' | translate}}"
+          nzSize="middle"
+          nzBordered
+          nzPageSize="4"
+          [nzNoResult]="">
+  <thead>
+  <tr>
+    <th>Créé par | Date Création</th>
+    <th>Modifié par | Date Modification</th>
+    <th nzWidth="10%">Code</th>
+    <th nzWidth="12%">Nom</th>
+    <th nzWidth="12%">Maximum</th>
+
+    <th nzCustomFilter>
+      Enseigné en
+      <nz-filter-trigger [(nzVisible)]="visible" [nzActive]="searchValue.length > 0" [nzDropdownMenu]="menu">
+        <i nz-icon nzType="search"></i>
+      </nz-filter-trigger>
+    </th>
+
+    <th nzWidth="7%">Action</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let data of filterTable.data">
+    <td>{{data?.createdBy}} | {{data.createdDate | date}}</td>
+    <td>{{data?.lastModifiedBy}} | {{data.lastModifiedDate | date}}</td>
+    <td>{{ data.code }}</td>
+    <td>{{ data.nom }}</td>
+    <td>{{ data.maximum }}</td>
+    <td> <span style="background-color: #546E7A; font-size: smaller" class="badge badge-dark mr-3"> {{data.classe.nom}} </span> </td>
+    <td>
+      <nz-button-group>
+      <button
+        class="btn ant-btn-primary"
+        nz-tooltip="{{'ACTIONPOPUP.MODIFIER' | translate}}"
+        (click)="onUpdateMatiere(data)">
+        <i nz-icon nzType="edit">
+        </i>
+      </button>
+    </nz-button-group>
+    </td>
+
+  </tr>
+  </tbody>
+</nz-table>
+
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown">
+    <div class="search-box">
+      <input type="text" nz-input placeholder="Recherche de nom" [(ngModel)]="searchValue" />
+      <button nz-button nzSize="small" nzType="primary" (click)="search()" class="search-button">
+        Recherche
+      </button>
+      <button nz-button nzSize="small" (click)="reset()">Réinitialiser</button>
+    </div>
+  </div>
+</nz-dropdown-menu>
+
+
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzOkText="ok"
+  nzFooter="Les champs avec * sont obligatoires"
+  nzCancelText="Annuler"
+  (nzOnOk)="handleOk()"
+  nzWidth="600px"
+  (nzOnCancel)="handleCancel()">
+  <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouvelle Matière" nzOrientation="center"></nz-divider>
+
+  <form #formMatiere="ngForm" (ngSubmit)="onSubmitFormMatiere(formMatiere)">
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Nom</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="nom" placeholder="Nom" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Maxium</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="number" class="form-control" name="maximum" placeholder="Maxium" ngModel required />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Classe</nz-form-label>
+        <nz-select nzPlaceHolder="Selectionner Classe" [ngModel]="classes" name="classe">
+          <nz-option *ngFor="let cls of classes" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item >
+      <nz-form-control>
+        <button nz-button nzType="default" (click)="handleCancel()"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button nz-button nzType="primary" [disabled]="formMatiere.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+
+</nz-modal>

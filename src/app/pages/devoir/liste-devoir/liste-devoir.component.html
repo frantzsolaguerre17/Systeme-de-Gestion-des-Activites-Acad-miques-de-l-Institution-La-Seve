@@ -1,0 +1,156 @@
+<!--
+
+
+
+
+<div nz-row [nzGutter]="10">
+
+  <div nz-col [nzSpan]="8">
+
+
+    <nz-table>
+      <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <th scope="row">
+          <input type="radio" name="radio">
+        </th>
+        <td></td>
+        <td></td>
+
+      </tr>
+      </tbody>
+    </nz-table>
+
+  </div>
+
+
+
+
+  <div nz-col [nzSpan]="16">
+
+
+    <nz-table>
+      <thead>
+      <tr>
+        <th>Permission</th>
+        <th style="text-align: center">Autorisee?</th>
+        <th>Permission</th>
+        <th style="text-align: center">Autorisee?</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <input type="hidden" [ngModel]="ipermission?.superAdmin" name="superAdmin">
+        <td>Super admin toutes les permissions</td>
+        <td style="text-align: center">
+          <input type="checkbox" [(ngModel)]="ipermission.superAdmin"
+                 (change)="onChangePermission()" name="superAdmin">
+
+
+          <input type="hidden" name="anneeAcademique">
+        <td>Annee Academique</td>
+        <td style="text-align: center">
+          <input type="checkbox" [(ngModel)]="ipermission.anneeAcademique"
+                 (change)="onChangePermission()" name="anneeAcademique">
+        </td>
+      </tr>
+
+
+      <tr>
+
+        <input type="hidden" name="acceuil">
+        <td>Acceuil</td>
+        <td style="text-align: center">
+          <input type="checkbox" [(ngModel)]="ipermission.acceuil"
+                 (change)="onChangePermission()" name="acceuil">
+
+
+        <td>Gestion Paiement</td>
+        <td style="text-align: center">
+          <input type="checkbox" [checked]="ipermission?.paiement"
+                 (change)="onChangePermission()" name="paiement">
+        </td>
+      </tr>
+
+
+      <tr>
+        <input type="hidden" name="inscription">
+        <td>Gestion Inscription</td>
+        <td style="text-align: center">
+
+          <input type="checkbox" [checked]="ipermission?.inscription"
+                 (change)="onChangePermission()" name="inscription">
+        </td>
+
+        <td>Parametre Paiement</td>
+        <td style="text-align: center">
+          <input type="checkbox" [checked]="ipermission?.parametre"
+                 (change)="onChangePermission()" name="parametre">
+        </td>
+      </tr>
+
+      <tr>
+        <input type="hidden" name="matiere">
+        <td>Gestion des Matieres</td>
+        <td style="text-align: center">
+
+          <input type="checkbox" [checked]="ipermission?.matiere"
+                 (change)="onChangePermission()" name="matiere">
+        </td>
+
+        <td>Gestion des Notes</td>
+        <td style="text-align: center">
+          <input type="checkbox" [checked]="ipermission?.note"
+                 (change)="onChangePermission()" name="note">
+        </td>
+      </tr>
+
+      <tr>
+        <input type="hidden" name="poste">
+        <td>Gestion des Postes</td>
+        <td style="text-align: center">
+
+          <input type="checkbox" [checked]="ipermission?.poste"
+                 (change)="onChangePermission()" name="poste">
+        </td>
+
+
+        <td>Gestion des Utilisateur</td>
+        <td style="text-align: center">
+          <input type="checkbox" [checked]="ipermission?.utilisateur"
+                 (change)="onChangePermission()" name="utilisateur">
+        </td>
+      </tr>
+
+      <tr>
+        <input type="hidden" name="professeur">
+        <td>Gestion des Professeur</td>
+        <td style="text-align: center">
+
+          <input type="checkbox" [checked]="ipermission?.professeur"
+                 (change)="onChangePermission()" name="professeur">
+        </td>
+
+
+        <td>Gestion des Classe</td>
+        <td style="text-align: center">
+          <input type="checkbox" [checked]="ipermission?.classe"
+                 (change)="onChangePermission()" name="classe">
+        </td>
+      </tr>
+
+      </tbody>
+    </nz-table>
+
+  </div>
+
+
+</div>
+-->

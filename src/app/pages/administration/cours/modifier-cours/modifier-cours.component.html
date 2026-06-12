@@ -1,0 +1,57 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Modifier cours"></nz-divider>
+
+
+<form #formCours="ngForm" (ngSubmit)="onUpdate(formCours)">
+
+  <!--<nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Id</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" name="decription" placeholder="Description" [ngModel]="promotion.decription" ngModel required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>-->
+
+
+  <input hidden nz-input type="text" class="form-control" name="id" [ngModel]="cours?.id" placeholder="Description" ngModel required/>
+  <input hidden nz-input type="text" class="form-control" name="code" [ngModel]="cours?.code" placeholder="Description" ngModel required/>
+
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Description</nz-form-label>
+      <nz-input-group>
+        <input nz-input type="text" class="form-control" name="description" [ngModel]="cours?.description" placeholder="Description" required/>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <!-- <nz-form-item>
+     <nz-form-control>
+       <nz-form-label nzRequired>Enseigné en</nz-form-label>
+       <nz-select nzPlaceHolder="Selectionner Classe" name="classes" ngModel required>
+         <nz-option *ngFor="let cls of clss" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+       </nz-select>
+     </nz-form-control>
+   </nz-form-item>-->
+
+
+  <nz-form-item>
+    <nz-form-control>
+      <nz-form-label nzRequired>Enseigné en</nz-form-label>
+      <nz-select [compareWith]="compareWithEntity" nzAllowClear nzMode="multiple" nzPlaceHolder="Selectionner Matiere" [ngModel]="cours?.classes" name="classes" ngModel required>
+        <nz-option *ngFor="let cls of classes" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+
+  <nz-form-item>
+    <nz-form-control>
+      <button nz-button nzType="default" (click)="onShowList()"><i nz-icon nzType="close"></i>Annuler</button>
+
+      <button nz-button nzType="primary" [disabled]="formCours.invalid" [nzLoading]="isSpinning"><i nz-icon nzType="save"></i>Sauvegarder</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

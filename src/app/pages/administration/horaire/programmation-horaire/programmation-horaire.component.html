@@ -1,0 +1,143 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Liste Programmation horaire"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="onNewProgrammationCours()"><i nz-icon nzType="plus"></i>Nouveau</button>
+<button nz-button nzType="primary" [nzLoading]="isSpinning"><i nz-icon nzType="reload"></i>Rafraichir</button>
+
+
+<form class="form-inline" #formSearch="ngForm" (ngSubmit)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="12">
+        <input type="text" nz-input placeholder="Description..." ngModel name="description"/>
+      </div>
+
+      <div nz-col [nzSpan]="4">
+        <nz-select nzPlaceHolder="Rechercher Par Classe" ngModel name="classes">
+          <nz-option></nz-option>
+          <nz-option *ngFor="let cls of classes" [nzValue]="cls.id" [nzLabel]="cls.nom"></nz-option>
+        </nz-select>
+      </div>
+
+      <div nz-col [nzSpan]="5">
+        <nz-select nzPlaceHolder="Rechercher Annee Academique" ngModel name="parametrePaiements">
+          <nz-option></nz-option>
+          <nz-option *ngFor="let paramP of classes" [nzValue]="paramP.nom" [nzLabel]="paramP.nom"></nz-option>
+        </nz-select>
+      </div>
+
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i> Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+  <div class="col">
+  </div>
+</form>
+
+
+<nz-table  #sortTable
+           [nzData]="groupes"
+           [nzLoading]="isSpinning"
+           nzFooter="{{countNumber}}  Programmation Horaire"
+           nzSize="middle"
+           nzPageSize="5"
+           nzBordered
+           nztablelayout="fixed">
+  <thead>
+  <tr>
+    <th>Créé par | Date Création</th>
+    <th>Modifié par | Date Modification</th>
+    <th>Description</th>
+    <th nzShowSort nzSortKey="name">Classe</th>
+    <th nzShowSort nzSortKey="anneeacademique">Annee Academique</th>
+    <th nzWidth="10%">Action</th>
+
+  </tr>
+  </thead>
+  <tbody>
+
+  <tr *ngFor="let data of sortTable.data">
+    <td>{{data.createdBy}} | {{data.createdDate | date}}</td>
+    <td>{{data.lastModifiedBy}} | {{data.lastModifiedDate | date}}</td>
+    <td>{{data.description}}</td>
+    <td>{{data.classe?.nom}}</td>
+    <td>{{data.anneeAcademique?.description}}</td>
+    <td>
+      <nz-button-group>
+        <button
+          class="btn ant-btn-primary"
+          nz-tooltip="Modifier"
+          (click)="onUpdateProgrammationH(data)">
+          <i nz-icon nzType="edit">
+          </i>
+        </button>
+
+        <button
+          class="btn ant-btn-primary"
+          nz-tooltip="Horaire"
+          (click)="onViewHoraire(data.id)">
+          <i nz-icon nzType="calendar">
+          </i>
+        </button>
+
+      </nz-button-group>
+    </td>
+  </tr>
+
+  </tbody>
+</nz-table>
+
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzOkText="ok"
+  nzFooter="Les champs avec * sont obligatoires"
+  nzCancelText="Annuler"
+  (nzOnOk)="handleOk()"
+  nzWidth="600px">
+  <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouvelle Programmation Horaire" nzOrientation="center"></nz-divider>
+
+  <form #formProgrammatioHoraire="ngForm">
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Description</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="description" placeholder="Description" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Annee Academique</nz-form-label>
+        <nz-select  nzPlaceHolder="Selectionner Annee Academique" name="anneeacademique" required>
+          <nz-option></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Classe</nz-form-label>
+        <nz-select  nzPlaceHolder="Selectionner Classe" [ngModel]="classes" name="classe" required>
+          <nz-option *ngFor="let cls of classes" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item >
+      <nz-form-control>
+        <button nz-button nzType="default"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button nz-button nzType="primary" [disabled]="formProgrammatioHoraire.invalid" (click)="handleOk()"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+
+</nz-modal>
+

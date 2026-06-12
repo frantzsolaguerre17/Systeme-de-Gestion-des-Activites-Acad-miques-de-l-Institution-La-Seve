@@ -1,0 +1,133 @@
+{
+
+  "MENU": {
+    "MENUHOME": "Hogar",
+    "MENUADMINISTRATION": "Administración",
+    "MENUDEVOIR": "Tarea",
+    "MENUECONOMAT": "Oficina tesorería",
+    "MENUELEVE": "Estudiante",
+    "MENUPARAMETRE": "Modalidad de pago",
+    "MENUPROFESSEUR": "Profesor",
+    "MENUUTILISATEUR": "Usuario"
+  },
+
+
+  "NAVBAR": {
+    "CONNECTEDUSER": "Usuario conectada",
+    "SIGNOUT": "Desconectar"
+  },
+
+
+  "MENUITEM": {
+    "ANNEEACADEMIQUE": "Año académico",
+    "CLASSE": "Clase",
+    "HORAIRE": "Calendario",
+    "MATIERE" : "Materia",
+    "PROMOTION": "Promoción",
+    "SECTION": "Sección",
+
+    "DEVOIR": "Tarea",
+
+
+    "PAYROLLPROFESSEUR": "Profesor de nóminas",
+    "PAIEMENTELEVE": "Pago del estudiante",
+    "INSCRIPTION": "Registro",
+    "NOTE": "Nota",
+    "RESULTATS": "Boletín",
+    "PARAMETREPAIEMENT": "Modalidad de pago",
+
+    "INFORMATIONPROFESSEUR": "Información del profesor",
+
+    "MENUUTILISATEUR": "Usuario",
+    "POSTE": "Correo",
+
+    "COURS": "Curso"
+
+
+  },
+
+
+  "BUTTONNOUVEAU": {
+    "TITLE": "NUEVA"
+  },
+
+
+  "BUTTONREFRESH": {
+    "TITLE": "Actualizar"
+  },
+
+
+  "TITLELISTTABLE": {
+    "TITLECLASSE": "Lista de clases",
+    "TITLEELEVE": "Lista de estudiante",
+    "TITLESUBJECT": "Lista de Materiales",
+    "TITLEPARAMETER": "Lista de Modalidad de pago",
+    "TITLEACADEMICYEAR": "Lista de Año académico"
+  },
+
+
+  "TABLEHEADTITLE": {
+    "MATIERETABLECODE": "Código ",
+    "MATIERETABLENOM": "Apellido",
+    "MATIERETABLEMAXIMUM": "Máximo",
+    "MATIERETABLECLASSE": "Clase",
+    "MATIERETABLEACTION": "Acción"
+  },
+
+
+
+  "TABLENOMBREDONNEES": {
+    "NOMBREDONNEES": "Materia",
+    "NOMBREDONNEES_ANNEEACADEMIQUE": "Año académico"
+  },
+
+
+  "ACTIONPOPUP": {
+    "SUPPRIMER": "Borrar",
+    "MODIFIER": "Editar",
+    "POPCONFIRMTITLE": "¿Estas seguro que quieres borrarlo?",
+    "POPCONFIRMOUI" : "Sí",
+    "POPCONFIRMNON" : "No"
+
+  },
+
+
+  "INPUTSEARCH": {
+    "ANNEEACADEM_DESCRIPTION_SEARCH": "Buscar por descripción",
+    "ANNEEACADEM_STATUS_SEARCH": "Buscar por estado"
+
+  },
+
+
+  "BUTTONSEARCH": {
+    "SEARCH_BTN": "Buscar"
+  },
+
+
+  "TOOLTIP_BUTTON_MODIFIER": {
+    "BTN_UPDATE": "Editar"
+  },
+
+  "STATUT_TOOLTIP_TABLE": {
+    "TOOLTIP_STATUT_TABLE": "Haga clic en el botón para cambiar el estado del año académico"
+  },
+
+  "BTN_STATUT": {
+    "STATUT_BTN": "Haga clic para cambiar el estado del año académico"
+  },
+
+
+  "MODIFIER_ANNEE_ACADEM_DIVIDER": {
+    "ANNEE_ACADEM_DIVIDER": "Editar Año Académico"
+  },
+
+
+  "BTN_CANCEL": {
+    "CANCEL_UPDATE": "Anular"
+  },
+
+  "BTN_SAVE_UPDATE": {
+    "SAVE_UPDATE": "Save"
+  }
+
+}

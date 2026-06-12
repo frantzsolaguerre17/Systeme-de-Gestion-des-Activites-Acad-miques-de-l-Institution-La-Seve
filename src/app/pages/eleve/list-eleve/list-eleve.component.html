@@ -1,0 +1,151 @@
+
+<!--<ng-template  ngFor let-annAca [ngForOf]="anneAcademiques.values()">
+
+  <tr align="center">
+    <th colspan="8"><span style="background-color: #546E7A; font-size: large" class="badge" [ngClass]="{'badge-info': annAca?.statut === 'COURANT', 'badge-warning': annAca?.statut === 'ECOULER'}"> {{ 'ANNÉE ACADÉMIQUE' + ' ' + annAca?.statut}} : {{annAca?.description}}  </span></th>
+
+  </tr>
+
+</ng-template>-->
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Liste Élève"></nz-divider>
+
+<button nz-button nzType="primary" (click)="onSwitchNewInscription()"> <i nz-icon nzType="plus"> </i> {{'BUTTONNOUVEAU.TITLE' | translate}} </button>
+<button nz-button nzType="primary" (click)="loadAll()" [nzLoading]="isSpinning"> <i nz-icon nzType="reload"> </i> {{'BUTTONREFRESH.TITLE' | translate}} </button>
+
+<!--<button nz-button nzType="primary" (click)="printPage()"> <i nz-icon nzType="printer"> </i> Imprimer </button>
+<a *ngIf="reportName?.name" target="_blank" href="assets/reports/{{reportName?.name}}">
+Telecharger
+</a> -->
+
+<form class="form-inline" #formSearch="ngForm" (ngSubmit)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="4">
+        <input type="text" nz-input placeholder="Code" ngModel name="code"/>
+      </div>
+
+      <div nz-col [nzSpan]="3">
+        <input type="text" nz-input placeholder="Nom" ngModel name="nom"/>
+      </div>
+
+      <div nz-col [nzSpan]="4">
+        <input type="text" nz-input placeholder="Prenom" ngModel name="prenom"/>
+      </div>
+
+      <div nz-col [nzSpan]="3">
+        <nz-select nzPlaceHolder="Annee academique" ngModel name="anneeAcademique">
+          <nz-option></nz-option>
+          <nz-option *ngFor="let annAc of anneeAcademiques" [nzValue]="annAc.id" [nzLabel]="annAc.description"></nz-option>
+        </nz-select>
+      </div>
+
+      <div nz-col [nzSpan]="3">
+        <nz-select nzPlaceHolder="Rechercher Par Classe" ngModel name="classes">
+          <nz-option></nz-option>
+          <nz-option *ngFor="let cls of classes" [nzValue]="cls.id" [nzLabel]="cls.nom"></nz-option>
+        </nz-select>
+      </div>
+
+      <div nz-col [nzSpan]="4">
+        <nz-select nzPlaceHolder="Parametre paiement" ngModel name="parametrePaiements">
+          <nz-option></nz-option>
+          <nz-option *ngFor="let paramP of parametrePaiements" [nzValue]="paramP.description" [nzLabel]="paramP.description"></nz-option>
+        </nz-select>
+      </div>
+
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i> Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+  <div class="col">
+  </div>
+</form>
+
+
+<form class="form-inline" #formSearch="ngForm" (ngSubmit)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10"></div>
+  </nz-input-group>
+
+  <div class="col">
+  </div>
+</form>
+
+
+
+<nz-table #fixedTable
+          nzSize="middle"
+          [nzData]="eleveParAnneeAcademiques"
+          nzFooter="{{countNumber}} Eleves"
+          nzBordered
+          nzPageSize="5"
+          [nzLoading]="isSpinning"
+          nztablelayout="fixed">
+
+  <thead>
+  <tr>
+    <th>Code</th>
+    <th>Nom</th>
+    <th>Prenom</th>
+    <th>Sexe</th>
+    <th nzWidth="15%">Date de Naissance</th>
+    <th nzWidth="12%">Classe</th>
+    <th nzWidth="16%">Annee Academique</th>
+    <th nzWidth="10%">Action</th>
+  </tr>
+  </thead>
+
+
+  <tbody>
+  <tr *ngFor="let data of fixedTable.data">
+    <td [title]="data?.eleve.code">{{data?.eleve.code}}</td>
+    <td [title]="data?.eleve.nom">{{data?.eleve.nom}}</td>
+    <td [title]="data?.eleve.prenom">{{data?.eleve.prenom}}</td>
+    <td [title]="data?.eleve.sexe">{{data?.eleve.sexe}}</td>
+    <td [title]="data?.eleve.dateNaissance">{{data?.eleve.dateNaissance | date}}</td>
+    <td [title]="data?.classe.nom">{{data?.classe.nom}}</td>
+    <td [title]="data?.anneeAcademique?.description">{{data?.anneeAcademique?.description}}
+
+      <span style="font-size: x-small"
+            [class.btn-danger]="data.anneeAcademique.statut == 'INACTIF'"
+            [class.btn-success]="data.anneeAcademique.statut"> {{data.anneeAcademique.statut == 'COURANT' ? 'Active' : 'Écoulée'}}</span>
+
+    </td>
+
+    <td>
+      <nz-button-group>
+
+       <!--<button
+          class="btn ant-btn-primary"
+          nzType="primary"
+          nz-tooltip="Imprimer" (click)="printPage()">
+          <i nz-icon nzType="printer"></i>
+        </button> -->
+
+        <button
+          class="btn ant-btn-primary"
+          nzType="primary"
+          nz-tooltip="Modifier"
+          (click)="onUpdateEleve(data)">
+          <i nz-icon nzType="edit"></i>
+        </button>
+
+        <button
+          class="btn ant-btn-primary"
+          nzType="primary"
+          nz-tooltip="Voir Détail" (click)="onSwitchElveDetail(data)">
+          <i nz-icon nzType="eye"></i>
+        </button>
+
+      </nz-button-group>
+    </td>
+  </tr>
+
+  </tbody>
+
+</nz-table>

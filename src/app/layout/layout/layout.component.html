@@ -1,0 +1,294 @@
+<nz-layout class="layout">
+
+  <nz-sider  class="menu-sidebar"
+             nzCollapsible
+             nzWidth="256px"
+             nzBreakpoint="md"
+             [(nzCollapsed)]="isCollapsed"
+             [nzTrigger]="null">
+
+    <div class="sidebar-logo">
+      <img style="width: 43px; height: 43px" src="/assets/img_ils.png">
+      <a href="">
+        <h1 style="font-size: 20px">Institut la Sève</h1>
+      </a>
+    </div>
+
+    <ul  nz-menu nzMode="vertical" [nzInlineCollapsed]="isCollapsed">
+
+           <!--MENU ACCEUIL-->
+      <li style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUHOME' | translate}}" nzIcon="bar-chart">
+           <!--SUBMENU ACCEUIL-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'acceuil'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/acceuil">{{'MENU.MENUHOME' | translate}}</a>
+          </li>
+        </ul>
+      </li>
+
+
+      <!--MENU ADMINISTRATION-->
+      <li style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUADMINISTRATION' | translate}}" nzIcon="shop">
+
+        <!--SUBMENU ANNEE ACADEMIQUE-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'anneeAcademique'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-annee-academique">{{'MENUITEM.ANNEEACADEMIQUE' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU CLASSE-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'classe'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-classe">{{'MENUITEM.CLASSE' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU COURS-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'cours'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-cours">{{'MENUITEM.MATIERE' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU PROGRAMMATION COURS-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'horaire'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-programmation-cours">{{'MENUITEM.HORAIRE' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU MATIERE-->
+      <!--  <ul>
+          <li *ngIf="getPermission(['superAdmin', 'matiere'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-matiere">{{'MENUITEM.MATIERE' | translate}}</a>
+          </li>
+        </ul> -->
+
+        <!--SUBMENU PROMOTION-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'promotion'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-promotion">{{'MENUITEM.PROMOTION' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU SECTION-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'section'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-section">{{'MENUITEM.SECTION' | translate}}</a>
+          </li>
+        </ul>
+      </li>
+
+
+      <!--MENU DEVOIR-->
+      <li style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUDEVOIR' | translate}}" nzIcon="form">
+
+
+        <!--SUBMENU DEVOIR-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'devoir'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-devoir">{{'MENUITEM.DEVOIR' | translate}}</a>
+          </li>
+        </ul>
+      </li>
+
+
+      <!--MENU ECONOMAT-->
+      <li style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUECONOMAT' | translate}}" nzIcon="bank">
+
+        <!--SUBMENU PAIEMENT-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'paiement'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-paiement">{{'MENUITEM.PAIEMENTELEVE' | translate}}</a>
+          </li>
+        </ul>
+      </li>
+
+      <!--MENU ELEVE-->
+      <li style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUELEVE' | translate}}" nzIcon="usergroup-add">
+
+        <!--SUBMENU INSCRIPTION-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'inscription'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-eleve">{{'MENUITEM.INSCRIPTION' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU NOTE-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'note'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-note">{{'MENUITEM.NOTE' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU RESULTATS-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'bulletin'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/resultat">{{'MENUITEM.RESULTATS' | translate}}</a>
+          </li>
+        </ul>
+      </li>
+
+      <!--MENU PARAMETRE-->
+      <li style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUPARAMETRE' | translate}}" nzIcon="setting">
+
+        <!--SUBMENU PARAMETRE PAIEMENT-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'parametre'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-parametre-paiement">{{'MENUITEM.PARAMETREPAIEMENT' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--MENU PROFESSEUR-->
+      <li  style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUPROFESSEUR' | translate}}" nzIcon="user-add">
+
+      <!--SUBMENU PROFESSEUR-->
+      <ul>
+          <li *ngIf="getPermission(['superAdmin', 'professeur'])" nz-menu-item nzMatchRouter>
+            <a style="color: #546E7A" routerLink="/liste-professeur">{{'MENUITEM.INFORMATIONPROFESSEUR' | translate}}</a>
+          </li>
+        </ul>
+      </li>
+
+      <!--MENU UTILISATEUR-->
+      <li  style="background: #546E7A" nz-submenu nzTitle="{{'MENU.MENUUTILISATEUR' | translate}}" nzIcon="solution">
+
+        <!--SUBMENU UTILISATEUR-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'utilisateur'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-utilisateur">{{'MENU.MENUUTILISATEUR' | translate}}</a>
+          </li>
+        </ul>
+
+        <!--SUBMENU POSTE ET PERMISSION-->
+        <ul>
+          <li *ngIf="getPermission(['superAdmin', 'poste'])" nz-menu-item nzMatchRouter>
+            <a routerLink="/liste-poste">{{'MENUITEM.POSTE' | translate}}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+  </nz-sider>
+  <nz-layout>
+
+    <nz-header>
+      <div style="background-color: #546E7A" class="app-header">
+
+        <ul class="nav navbar-nav navbar-right">
+        </ul>
+
+        <span class="header-trigger" (click)="isCollapsed = !isCollapsed">
+            <i class="trigger"
+               nz-icon
+               [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"></i>
+
+        </span>
+
+
+        <ul class="nav navbar-nav navbar-right">
+          <li><a><span class="glyphicon glyphicon-user"></span> {{'NAVBAR.CONNECTEDUSER' | translate}} : {{prenomUser}} : {{connectedUseer}} </a></li>
+          <li><a (click)="onLogOut()"><span class="glyphicon glyphicon-log-out"></span> {{'NAVBAR.SIGNOUT' | translate}}</a></li>
+        </ul>
+
+        <ul class="nav navbar-nav navbar-right">
+          <div>
+            <label>
+              <span style="color: white" class="glyphicon glyphicon-globe"> </span>
+              <select style="background-color: #546E7A; border-color:#546E7A;  color: white" #langSelect (change)="translate.use(langSelect.value)">
+                <option *ngFor="let lang of translate.getLangs()" [value]="lang" [selected]="lang === translate.currentLang">{{ lang }}</option>
+              </select>
+            </label>
+          </div>
+
+          <span style="color: white"> | </span>
+
+        </ul>
+
+
+
+       <!-- <ul class="nav navbar-nav navbar-right">
+          <div>
+            <label>
+              <span style="color: white" class="glyphicon glyphicon-calendar"> {{myDate | date : 'dd-MM-yyyy'}} </span>
+
+            </label>
+          </div>
+        </ul>-->
+
+
+      </div>
+    </nz-header>
+
+    <nz-content>
+      <div class="inner-content">
+        <router-outlet>
+        </router-outlet>
+      </div>
+
+    </nz-content>
+  </nz-layout>
+</nz-layout>
+
+
+
+
+
+
+<!--
+<nz-layout class="app-layout">
+  <nz-sider class="menu-sidebar"
+            nzCollapsible
+            nzWidth="256px"
+            nzBreakpoint="md"
+            [(nzCollapsed)]="isCollapsed"
+            [nzTrigger]="null">
+    <div class="sidebar-logo">
+      <a href="https://ng.ant.design/" target="_blank">
+        <img src="https://ng.ant.design/assets/img/logo.svg" alt="logo">
+        <h1>Ant Design Of Angular</h1>
+      </a>
+    </div>
+    <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
+      <li nz-submenu nzOpen nzTitle="Dashboard" nzIcon="dashboard">
+        <ul>
+          <li nz-menu-item nzMatchRouter>
+            <a routerLink="/welcome">Welcome</a>
+          </li>
+          <li nz-menu-item nzMatchRouter>
+            <a>Monitor</a>
+          </li>
+          <li nz-menu-item nzMatchRouter>
+            <a>Workplace</a>
+          </li>
+        </ul>
+      </li>
+      <li nz-submenu nzOpen nzTitle="Form" nzIcon="form">
+        <ul>
+          <li nz-menu-item nzMatchRouter>
+            <a>Basic Form</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nz-sider>
+  <nz-layout>
+    <nz-header>
+      <div class="app-header">
+        <span class="header-trigger" (click)="isCollapsed = !isCollapsed">
+            <i class="trigger"
+               nz-icon
+               [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"
+            ></i>
+        </span>
+      </div>
+    </nz-header>
+    <nz-content>
+      <div class="inner-content">
+        <router-outlet></router-outlet>
+      </div>
+    </nz-content>
+  </nz-layout>
+</nz-layout>
+-->

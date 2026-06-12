@@ -1,0 +1,44 @@
+
+.login-form {
+  max-width: 350px;
+  position: fixed;
+  top: 22%;
+  left: 38%;
+  bottom: 50%;
+  display: table;
+  margin: auto;
+
+  background-color: white;
+}
+
+.login-form-forgot {
+  float: right;
+  color: #546E7A;
+}
+
+.login-form-button {
+  width: 100%;
+  background-color: #546E7A;
+  border-color: #546E7A;
+  color: white;
+}
+
+span{
+  color: #546E7A;
+}
+
+a{
+  color: #546E7A;
+}
+
+#lbl{
+  color: #546E7A;
+  margin-left: 20%;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+img{
+  margin-left: 35%;
+}
+

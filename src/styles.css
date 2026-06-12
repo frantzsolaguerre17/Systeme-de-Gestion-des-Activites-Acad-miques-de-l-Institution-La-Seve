@@ -1,0 +1,100 @@
+/* You can add global styles to this file, and also import other style files */
+.ant-menu {
+  box-sizing: border-box;
+  font-size: 14px;
+  font-variant: tabular-nums;
+  font-feature-settings: 'tnum';
+  color: white;
+  line-height: 0;
+  background: #fff;
+  outline: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  transition: background .3s,width .2s;
+  zoom: 1;
+}
+
+.ant-menu-item-active, .ant-menu-item:hover, .ant-menu-submenu-active, .ant-menu-submenu-title:hover, .ant-menu:not(.ant-menu-inline) .ant-menu-submenu-open {
+  color: white;
+  background-color: #455A64;
+}
+
+
+.ant-btn-primary {
+  color: #fff;
+  background-color: #546E7A;
+  border-color: #546E7A;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.12);
+  box-shadow: 0 2px 0 rgba(0,0,0,.045);
+}
+
+.ant-btn-primary:hover{
+  background-color: #546E7A;
+  border-color: #546E7A;
+  color: #fff !important;
+}
+
+.ant-btn:hover{
+  border-color: #546E7A;
+  color: #546E7A;
+}
+
+.ant-steps-item-process .ant-steps-item-icon {
+  background: #546E7A !important;
+}
+
+.ant-steps-item-process .ant-steps-item-icon {
+  background: #546E7A !important;
+}
+
+.ant-steps-item-process .ant-steps-item-icon {
+  background-color: #546E7A;
+  border-color: #546E7A;
+}
+
+.ant-menu-vertical .ant-menu-submenu-selected, .ant-menu-vertical-left .ant-menu-submenu-selected, .ant-menu-vertical-right .ant-menu-submenu-selected {
+  color: #03A9F4;
+}
+
+.ant-tabs-nav .ant-tabs-tab-active {
+  color: #546E7A;
+  font-weight: 500;
+  outline: none;
+}
+
+
+.ant-tabs-nav .ant-tabs-tab-active:hover {
+  color: #546E7A;
+  font-weight: 500;
+  outline: none;
+}
+
+.ant-tabs-nav .ant-tabs-tab:hover {
+  color: #546E7A;
+}
+
+
+.table-bordered {
+  border: 1px solid #546E7A !important;
+}
+
+
+.ant-card-bordered {
+  border: 4px solid #546E7A;
+}
+
+.ant-card {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 14px;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+  list-style: none;
+  font-feature-settings: 'tnum';
+  position: relative;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+

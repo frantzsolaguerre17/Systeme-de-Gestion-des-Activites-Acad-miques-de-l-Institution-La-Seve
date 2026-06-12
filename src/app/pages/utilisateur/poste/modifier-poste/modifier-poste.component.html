@@ -1,0 +1,38 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Modifier Poste"></nz-divider>
+
+<form #formPoste="ngForm" (ngSubmit)="onSubmitUpdatePoste(formPoste)">
+
+    <nz-form-item>
+        <input class="form-control" type="hidden" [ngModel]="poste?.id" name="id" required>
+      </nz-form-item>
+
+      <nz-form-item>
+      <input type="hidden" name="permission" [ngModel]="poste?.permission">
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Nom</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="nom" placeholder="Nom" [ngModel]="poste?.nom" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Description</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="description" placeholder="Description" [ngModel]="poste?.description" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item >
+      <nz-form-control>
+        <button nz-button nzType="default" (click)="onSwitchToListPoste()"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button nz-button nzType="primary" type="submit" [disabled]="formPoste.invalid"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>

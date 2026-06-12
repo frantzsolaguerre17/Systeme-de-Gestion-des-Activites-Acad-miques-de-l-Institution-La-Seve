@@ -1,0 +1,88 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Liste Cours"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="onNewCours()"><i nz-icon nzType="plus"></i>{{'BUTTONNOUVEAU.TITLE' | translate}}</button>
+<button nz-button nzType="primary" (click)="onLoad()" [nzLoading]="isSpining"><i nz-icon nzType="reload"></i>{{'BUTTONREFRESH.TITLE' | translate}}</button>
+
+
+<form class="form-inline" #formSearch="ngForm" (click)="onSearch(formSearch)">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+      <div nz-col [nzSpan]="9">
+        <input type="text" nz-input placeholder="Rechercher Par Code"  ngModel name="code"/>
+      </div>
+
+      <div nz-col [nzSpan]="8">
+        <input type="text" nz-input placeholder="Rechercher Par Description" ngModel name="description"/>
+      </div>
+
+
+      <div nz-col [nzSpan]="4">  
+      <nz-select nzPlaceHolder="Selectionner Classe" name="classes" ngModel required>
+        <nz-option *ngFor="let cls of classes" [nzValue]="cls" [nzLabel]="cls.nom"></nz-option>
+      </nz-select>
+      </div>
+
+
+      <!--<div nz-col [nzSpan]="7">
+        <input type="text" nz-input placeholder="Rechercher Par Classe" ngModel name="maximum"/>
+      </div> -->
+
+      <button nz-button nzType="primary"><i nz-icon nzType="search"></i>Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+  <div class="col">
+  </div>
+</form>
+
+
+
+
+<nz-table #filterTable
+          [nzData]="cours"
+          nzTableLayout="fixed"
+          nzSize="middle"
+          nzBordered
+          nzPageSize="4"
+          [nzLoading]="isSpining"
+          nzFooter="">
+  <thead>
+  <tr>
+    <th>Créé par | Date Création</th>
+    <th>Modifié par | Date Modification</th>
+    <th>Code</th>
+    <th>Description</th>
+    <th>Enseigné en</th>
+    <th nzWidth="7%">Action</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let data of filterTable.data">
+    <td>{{data?.createdBy}} | {{data.createdDate | date}}</td>
+    <td>{{data?.lastModifiedBy}} | {{data.lastModifiedDate | date}}</td>
+    <td>{{ data.code }}</td>
+    <td>{{ data.description }}</td>
+    <td> <span style="background-color: #546E7A; font-size: xx-small" class="badge badge-dark mr-1" *ngFor="let cls of data.classes"> {{cls.nom}} </span> </td>
+    <td>
+      <nz-button-group>
+        <button
+          class="btn ant-btn-primary"
+          (click)="onUpdate(data)"
+          nz-tooltip="{{'ACTIONPOPUP.MODIFIER' | translate}}">
+          <i nz-icon nzType="edit">
+          </i>
+        </button>
+      </nz-button-group>
+    </td>
+
+  </tr>
+  </tbody>
+</nz-table>
+
+
+
+

@@ -1,0 +1,191 @@
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="right" nzText="Liste Utilisateur"></nz-divider>
+
+
+<button nz-button nzType="primary" (click)="onSwitchNewUtilisateur()"><i nz-icon nzType="plus"></i>Nouveau</button>
+<button nz-button nzType="primary" [nzLoading]="isSpinning" (click)="onLoadData()"><i nz-icon nzType="reload"></i>Rafraichir</button>
+
+
+<form class="form-inline" #formSearch="ngForm">
+
+  <nz-input-group>
+    <div nz-row [nzGutter]="10">
+
+     <!-- <div nz-col [nzSpan]="4">
+        <input type="text" nz-input placeholder="Rechercher par Code..."  ngModel name="code"/>
+      </div> -->
+
+      <div nz-col [nzSpan]="5">
+        <input type="text" nz-input placeholder="Rechercher par Nom..."  ngModel name="code"/>
+      </div>
+
+      <div nz-col [nzSpan]="5">
+        <input type="text" nz-input placeholder="Rechercher par Prenom..."  ngModel name="code"/>
+      </div>
+
+
+      <div nz-col [nzSpan]="6">
+        <input type="text" nz-input placeholder="Rechercher par Poste..." ngModel name="nom"/>
+      </div>
+
+      <div nz-col [nzSpan]="5">
+        <input type="text" nz-input placeholder="Rechercher par Login..." ngModel name="nom"/>
+      </div>
+
+      <button nz-button nzType="primary" [disabled]="!formSearch.valid" [nzLoading]="isSpinning"><i nz-icon nzType="search"></i>Recherche</button>
+
+    </div>
+  </nz-input-group>
+
+  <div class="col">
+  </div>
+</form>
+
+
+<nz-table  #sortTable
+           [nzData]="userAccount"
+           [nzLoading]="isSpinning"
+           nzFooter="{{countNumber}} Utilisateurs"
+           nzBordered
+           nzSize="middle"
+           nzPageSize="4"
+           [nzNoResult]=""
+           nztablelayout="fixed">
+  <thead>
+  <tr>
+
+<!--
+    <th>Créé par | Date Création</th>
+-->
+   <!-- <th>Code</th> -->
+    <th>Nom</th>
+    <th>Prenom</th>
+    <th>Sexe</th>
+    <th>Telephone</th>
+    <th>Email</th>
+    <th>Adresse</th>
+    <th>Poste</th>
+    <th>Login</th>
+    <th nzWidth="7%">Status</th>
+    <th nzWidth="7%">Action</th>
+
+  </tr>
+  </thead>
+  <tbody>
+
+  <tr *ngFor="let data of sortTable.data">
+<!--
+    <td>{{data.createdBy}} | {{data.createdDate | date}}</td>
+-->
+   <!-- <td>{{data.code}}</td> -->
+    <td>{{data.nom}}</td>
+    <td>{{data.prenom}}</td>
+    <td>{{data.sexe}}</td>
+    <td>{{data.tlf}}</td>
+    <td>{{data.email}}</td>
+    <td>{{data.adresse}}</td>
+    <td>{{data.poste.nom}}</td>
+    <td>{{data.user.login}}</td>
+    <td>
+      <nz-button-group>
+          <button (click)="onChangeStatutUser(data.user)" class="btn btn-mini"
+                  [class.btn-danger]="!data.user.activated"
+                  [class.btn-success]="data.user.activated">{{data.user.activated ? 'Activé' : 'Désactivé'}}</button>
+      </nz-button-group>
+    </td>
+
+    <td>
+      <nz-button-group>
+          <button style="background-color: #546E7A" class="btn btn-primary" (click)="onUpdateUtilisateur(data)"> Modifier </button>
+      </nz-button-group>
+    </td>
+
+  </tr>
+
+  </tbody>
+</nz-table>
+
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzOkText="ok"
+  nzFooter="Les champs avec * sont obligatoires"
+  nzCancelText="Annuler"
+  nzWidth="730px">
+  <nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzText="Nouveau Utilisateur" nzOrientation="center"></nz-divider>
+
+  <form #formMatiere="ngForm">
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Nom</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="nom" placeholder="Nom" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Prenom</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="nom" placeholder="Nom" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Sexe</nz-form-label>
+        <nz-select  nzPlaceHolder="Selectionner Sexe" name="sexe" required>
+          <nz-option></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Telephone</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="tlf" placeholder="Telephone" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Email</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="email" placeholder="Email" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Adresse</nz-form-label>
+        <nz-input-group>
+          <input nz-input type="text" class="form-control" name="adresse" placeholder="Adresse" ngModel required/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <nz-form-label nzRequired>Poste</nz-form-label>
+        <nz-select  nzPlaceHolder="Selectionner Section" name="poste" required>
+          <nz-option></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item >
+      <nz-form-control>
+        <button nz-button nzType="default"><i nz-icon nzType="close"></i>Annuler</button>
+
+        <button nz-button nzType="primary" [disabled]="formMatiere.invalid"><i nz-icon nzType="save"></i>Sauvegarder</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+
+</nz-modal>
+

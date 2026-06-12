@@ -1,0 +1,32 @@
+
+<button nz-button nzType="link" (click)="onListPaiement()" ><i nz-icon nzType="arrow-left"></i>Retour</button>
+
+<nz-divider style="color: #546E7A; font-weight: bold; font-size: 25px" nzType="horizontal" nzOrientation="center" nzText="journal des paiements"></nz-divider>
+
+
+<nz-table #nzTable [nzData]="paiemetLogs"
+nzTableLayout="fixed"
+nzBordered
+[nzLoading]="isSpinning"
+nzFooter="."
+nzSize="middle"
+nzPageSize="7">
+<thead>
+<tr>
+<th>Créé par | Date Création</th>
+<th>Annee Academique</th>
+<th>Eleve</th>
+<th>Montant</th>
+
+
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let data of nzTable.data">
+<td>{{data?.createdBy}} | {{data?.createdDate | date : 'dd-MM-yyyy'}}</td>
+<td>{{data?.anneeAcademique}}</td>
+<td>{{data?.eleve}}</td>
+<td>{{data.montant + 'HTG'}}</td>
+</tr>
+</tbody>
+</nz-table>
